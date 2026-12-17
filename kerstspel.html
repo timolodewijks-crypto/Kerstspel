@@ -79,6 +79,7 @@ button:disabled{opacity:.4;cursor:default}
 #vtx i{position:absolute;width:160vmax;height:160vmax;left:-80vmax;top:-80vmax;border-radius:50%;background:radial-gradient(circle,#fff 0 1.5%,#fff0 12%),repeating-conic-gradient(#ffffff2a 0 12deg,#fff0 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 10%,#0000 45%);mask:radial-gradient(circle,#000 10%,#0000 45%);animation:spin .9s linear infinite}
 #flash{position:fixed;inset:0;background:#fff;z-index:25;pointer-events:none;opacity:0}#flash.on{animation:flash .8s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#cCards .cq:empty{display:none}#cCards .cq{background:#fff;color:#222;border-radius:14px;padding:8px;margin-top:12px;font-size:14px;font-weight:600;text-align:center}#cCards .cq svg{width:100%;max-width:170px;display:block;margin:0 auto 4px}
 #cCards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .ch{animation:rise .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d);overflow:hidden}
 @keyframes rise{from{transform:translateY(90px) scale(.8);opacity:0}}
@@ -248,6 +249,53 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 <textarea id="eImp" style="width:100%;min-height:80px;margin-top:8px" placeholder="Plak hier gekopieerde instellingen"></textarea>
 <div class="row"><button id="bImp">Importeer</button></div></details>
 <div class="row"><button class="pri" id="bSave">Opslaan</button><button id="bClose">Sluiten zonder opslaan</button><button id="bDef">Standaardvragen herstellen</button></div><p id="eMsg" class="small" aria-live="polite"></p></div></div>
+<style>
+/* VET: stijl */
+.pri,.gold{border:3px solid #fff9;text-shadow:0 2px 0 #0004}
+.pri{box-shadow:0 5px 0 #8e1020,0 0 18px #ff3b5566}.gold{box-shadow:0 5px 0 #a07a10,0 0 18px #f4c54266}
+button:hover:not(:disabled){animation:boing .5s cubic-bezier(.3,1.6,.5,1)}
+button:active:not(:disabled){transform:translateY(3px) scale(.97)}
+@keyframes boing{35%{transform:translateY(-5px) scale(1.07,.94)}65%{transform:translateY(-2px) scale(.97,1.04)}}
+.ttl{-webkit-text-stroke:1.5px #6a4200;paint-order:stroke fill;text-shadow:0 4px 0 #8a5a00,0 0 26px #f4c54299}
+.logo span{text-shadow:0 3px 0 #8a5a00,0 0 22px #f4c54288}
+.mod{border:4px solid var(--gold);box-shadow:0 0 0 4px #8e1020,0 0 40px #f4c54255,0 20px 60px #000c}
+#who,#teams{border:3px solid #f4c54299;box-shadow:0 0 18px #f4c54233,0 8px 20px #0008}
+.wf{box-shadow:0 0 14px currentColor}
+.tc{box-shadow:0 0 0 3px var(--gold),0 0 22px #f4c54244,0 10px 24px #0006}
+#toast{border:3px solid var(--gold);box-shadow:0 0 20px #f4c54266,0 8px 24px #0009}
+#bRoll:not(:disabled){animation:rollp 1.2s ease-in-out infinite}
+@keyframes rollp{50%{transform:scale(1.07);box-shadow:0 5px 0 #8e1020,0 0 32px #ff4d6dcc}}
+/* VET: dobbelmoment + bursts */
+#bigN{position:fixed;left:50%;top:42%;z-index:16;pointer-events:none;font:700 clamp(120px,22vw,260px)/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:7px #c8102e;paint-order:stroke fill;text-shadow:0 9px 0 #8e1020,0 0 40px #ffe680;opacity:0;transform:translate(-50%,-50%)}
+#bigN.on{animation:bign 1.4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes bign{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-25deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(5deg)}40%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1.1)}}
+#scrGame.shake #stage{animation:shk .45s}
+@keyframes shk{20%{translate:-12px 6px}40%{translate:10px -8px}60%{translate:-6px 4px}80%{translate:4px -2px}}
+.bst{position:fixed;z-index:16;pointer-events:none;width:0;height:0}
+.bst::before{content:'';position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:4px solid #ffe680;animation:ring .7s ease-out forwards}
+@keyframes ring{to{transform:scale(var(--rs,8));opacity:0}}
+.bst i{position:absolute;left:0;top:0;font-style:normal;font-size:var(--fs,26px);line-height:1;transform:translate(-50%,-50%);animation:bst 1.1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes bst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 70px)) rotate(var(--r));opacity:0}}
+/* VET: kaart + rad */
+#oWheel .mod{position:relative}
+#oWheel .mod.flip{animation:mflip .75s both}
+@keyframes mflip{0%{transform:perspective(1200px) rotateY(180deg) scale(.7);animation-timing-function:ease-in}45%{transform:perspective(1200px) rotateY(90deg) scale(.9);animation-timing-function:ease-out}78%{transform:perspective(1200px) rotateY(-10deg) scale(1.03)}100%{transform:none}}
+#oWheel .mod.flip::after{content:'🎄';position:absolute;inset:0;border-radius:20px;pointer-events:none;display:grid;place-items:center;font-size:120px;background:repeating-linear-gradient(45deg,#c8102e 0 18px,#e0283f 18px 36px);box-shadow:inset 0 0 0 10px var(--gold);animation:mback .75s linear forwards}
+@keyframes mback{0%,45%{opacity:1}45.1%,100%{opacity:0}}
+#wheelWrap{border-radius:50%;box-shadow:0 0 0 10px #8e1020,0 0 0 14px var(--gold),0 0 40px #f4c54288}
+#wheelWrap::before{content:'';position:absolute;inset:-12px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#fff6c2 0 3deg,#0000 3deg 15deg);-webkit-mask:radial-gradient(circle,#0000 calc(70.7% - 9px),#000 calc(70.7% - 8px));mask:radial-gradient(circle,#0000 calc(70.7% - 9px),#000 calc(70.7% - 8px))}
+#wheelWrap.spin::before{animation:blink .18s steps(2) infinite alternate}
+#ptr{transform-origin:50% 0;z-index:1}
+/* VET: telefoon */
+body.phone{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tc,#17664d) 75%,#0000),#0000 65%),radial-gradient(ellipse at 50% 30%,#17664d,#0b3326 55%,#061d15)}
+#ph.in>*{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+#ph .tm{background:color-mix(in srgb,var(--tc,#0000) 35%,#0000);border-radius:18px 18px 0 0;padding-top:8px}
+#ph .mc button{border-left:8px solid var(--tc,#ccc)}
+#ph .big2:not(:disabled){animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,breathe 1.1s .5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+#ph .snd{font-size:15px;opacity:.8}
+</style>
+<div id="bigN"></div>
 <canvas id="conf"></canvas>
 
 <script>
@@ -346,7 +394,7 @@ last.onfinish=()=>{clearInterval(wi);sfx(660,.25);setTimeout(()=>sfx(990,.4),120
 /* ---------- figuren ---------- */
 function renderChars(){const n=TS.teams.length;TS.figs.length=Math.min(TS.figs.length,n);const pool=[...TNAMES].sort(()=>Math.random()-.5);
 for(let i=0;i<n;i++){if(TS.figs[i]==null)TS.figs[i]=i%FIGS.length;if(!TS.tn[i])TS.tn[i]=pool[i]}
-$('cCards').innerHTML=TS.teams.map((ms,i)=>`<div class="tc ch" style="--c:${COLORS[i]};--d:${(i*.15).toFixed(2)}s"><div class="nmrow"><input class="tn" value="${esc(TS.tn[i])}" aria-label="Naam team ${i+1}"><button data-r="${i}" title="Verzin een naam" aria-label="Verzin een teamnaam">🎲</button></div><div class="mem">${ms.map((m,k)=>`<span style="--k:${k}">${esc(m)}</span>`).join('')||'<em>geen spelers</em>'}</div><div class="stagep"><div class="prev" id="pv${i}">${FG(FIGS[TS.figs[i]][0])}</div></div><span class="fname" id="fn${i}">${FIGS[TS.figs[i]][1]}</span><div class="figs">${FIGS.map((f,k)=>`<button data-t="${i}" data-f="${k}" aria-pressed="${k===TS.figs[i]}" title="${f[1]}" aria-label="${f[1]}">${FG(f[0])}</button>`).join('')}</div></div>`).join('');markTaken()}
+$('cCards').innerHTML=TS.teams.map((ms,i)=>`<div class="tc ch" style="--c:${COLORS[i]};--d:${(i*.15).toFixed(2)}s"><div class="nmrow"><input class="tn" value="${esc(TS.tn[i])}" aria-label="Naam team ${i+1}"><button data-r="${i}" title="Verzin een naam" aria-label="Verzin een teamnaam">🎲</button></div><div class="mem">${ms.map((m,k)=>`<span style="--k:${k}">${esc(m)}</span>`).join('')||'<em>geen spelers</em>'}</div><div class="stagep"><div class="prev" id="pv${i}">${FG(FIGS[TS.figs[i]][0])}</div></div><span class="fname" id="fn${i}">${FIGS[TS.figs[i]][1]}</span><div class="figs">${FIGS.map((f,k)=>`<button data-t="${i}" data-f="${k}" aria-pressed="${k===TS.figs[i]}" title="${f[1]}" aria-label="${f[1]}">${FG(f[0])}</button>`).join('')}</div><div class="cq" id="cq${i}"></div></div>`).join('');markTaken();charsQR()}
 function markTaken(){document.querySelectorAll('#cCards button[data-f]').forEach(b=>{const t=+b.dataset.t,k=+b.dataset.f;b.classList.toggle('taken',TS.figs.some((f,j)=>j!==t&&f===k));b.setAttribute('aria-pressed',TS.figs[t]===k)})}
 function pickFig(i,k){const j=TS.figs.indexOf(k);if(j>-1&&j!==i){TS.figs[j]=TS.figs[i];const q=$('pv'+j);q.innerHTML=FG(FIGS[TS.figs[j]][0]);$('fn'+j).textContent=FIGS[TS.figs[j]][1];toast(`Gewisseld met ${$('cCards').querySelectorAll('.tn')[j].value}!`)}TS.figs[i]=k;const p=$('pv'+i);p.innerHTML=FG(FIGS[k][0]);p.classList.remove('pick');void p.offsetWidth;p.classList.add('pick');$('fn'+i).textContent=FIGS[k][1];markTaken();[523,659,784,1047].forEach((f,j)=>setTimeout(()=>sfx(f,.12,'triangle'),j*70))}
 
@@ -410,10 +458,13 @@ $('who').innerHTML=G.phase==='done'?'<b style="padding:8px">Spel afgelopen 🎉<
 $('teams').innerHTML=G.teams.map((x,j)=>`<li class="${j===G.turn?'on':''}"><span>${FG(x.fig)}</span><span class="nm">${esc(x.name)}${x.skip?` (${x.skip}× over)`:''}</span><span>${x.pos}</span><button data-i="${j}" data-d="-1" aria-label="${esc(x.name)} 1 vakje terug">−</button><button data-i="${j}" data-d="1" aria-label="${esc(x.name)} 1 vakje vooruit">+</button></li>`).join('');
 $('bRoll').disabled=busy||(G.phase!=='roll'&&G.phase!=='spin');$('bRoll').textContent=G.phase==='spin'?'Rad!':'Gooi!';place();telSync()}
 
+function burst(x,y,n,ch,big){if(reduced)return;const w=document.createElement('div');w.className='bst';w.style.cssText=`left:${x}px;top:${y}px;--rs:${big?14:7};--fs:${big?34:24}px`;let h='';for(let i=0;i<n;i++){const a=Math.random()*6.283,d=(big?170:70)+Math.random()*(big?230:80);h+=`<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px;--r:${Math.round(Math.random()*540-270)}deg;animation-delay:${(Math.random()*.1).toFixed(2)}s">${ch[i%ch.length]}</i>`}w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),1400)}
+function diceFx(r){const s=$('scrGame'),b=$('bigN');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');b.textContent=r;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');burst(innerWidth/2,innerHeight*.42,18,['⭐','✨','🌟'],1);[523,784,1047].forEach((f,i)=>setTimeout(()=>sfx(f,.22,'triangle'),i*90))}
+let nzB;function roffel(T){if(muted)return;const a=A();if(!a)return;try{if(!nzB){nzB=a.createBuffer(1,Math.floor(a.sampleRate*.06),a.sampleRate);const d=nzB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;f.connect(a.destination);const n0=a.currentTime+.02;for(let t=0;t<T-.3;t+=.05){const s=a.createBufferSource(),g=a.createGain();s.buffer=nzB;g.gain.value=.06+.16*t/T;s.connect(g);g.connect(f);s.start(n0+t)}}catch(e){}}
 function roll(){if(!G||busy)return;if(G.phase==='spin')return openWheel(false);if(G.phase!=='roll')return;
 busy=true;overview=false;cam();render();A();
 const r=1+Math.floor(Math.random()*6),[fx,fy]=FACE[r],a0=rx,b0=ry;rx=Math.ceil(rx/360)*360+1080+fx;ry=Math.ceil(ry/360)*360+720+fy;
-throwDie(a0,b0,()=>{const t=G.teams[G.turn];toast(`${t.name} gooit ${r}!`);setTimeout(()=>walk(t,r,()=>land(t,r,0)),500)})}
+throwDie(a0,b0,()=>{const t=G.teams[G.turn];diceFx(r);toast(`${t.name} gooit ${r}!`);setTimeout(()=>walk(t,r,()=>land(t,r,0)),500)})}
 function throwDie(a0,b0,cb){const W=document.querySelector('.dieW'),L=W.querySelector('.lift'),S=W.querySelector('.dsh'),C=$('cube');C.style.transition='none';
 if(reduced){C.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;return setTimeout(cb,200)}
 const b=W.getBoundingClientRect(),dx=innerWidth*.5+Math.min(300,innerWidth*.2)-(b.left+b.width/2),dy=innerHeight*.74-(b.top+b.height/2),t0=performance.now(),T=1.6;let h=0,v=1050,bn=0,last=t0;W.classList.add('fly');
@@ -428,7 +479,7 @@ setTimeout(()=>{W.classList.remove('fly','hit');W.style.transform='';S.style.tra
 function walk(t,steps,cb){let p=t.pos,dir=1;const path=[];for(let k=0;k<steps;k++){if(p===G.N)dir=-1;p+=dir;if(p<0)p=0;path.push(p)}walkPath(t,path,cb,420)}
 function walkTo(t,to,cb,ms){const path=[];for(let p=t.pos;p!==to;){p+=to>p?1:-1;path.push(p)}walkPath(t,path,cb,ms)}
 function walkPath(t,path,cb,ms){busy=true;let i=0;const pw=$('pw'+G.teams.indexOf(t));
-const bs=$('bs'+G.teams.indexOf(t)),stp=()=>{if(i>=path.length){busy=false;saveG();pw.classList.remove('hop','land');void pw.offsetWidth;pw.classList.add('land');bs.classList.remove('puff');void bs.offsetWidth;bs.classList.add('puff');sfx(330,.18,'triangle');cam();cb();return}t.pos=path[i++];place();const sq=$('sq'+t.pos);if(sq){sq.classList.remove('lit');void sq.offsetWidth;sq.classList.add('lit')}bs.classList.remove('puff');void bs.offsetWidth;bs.classList.add('puff');
+const bs=$('bs'+G.teams.indexOf(t)),stp=()=>{if(i>=path.length){busy=false;saveG();pw.classList.remove('hop','land');void pw.offsetWidth;pw.classList.add('land');bs.classList.remove('puff');void bs.offsetWidth;bs.classList.add('puff');sfx(330,.18,'triangle');const pr=pw.getBoundingClientRect();burst(pr.left+pr.width/2,pr.top+pr.height*.85,10,['✨','❄️','⭐']);cam();cb();return}t.pos=path[i++];place();const sq=$('sq'+t.pos);if(sq){sq.classList.remove('lit');void sq.offsetWidth;sq.classList.add('lit')}bs.classList.remove('puff');void bs.offsetWidth;bs.classList.add('puff');
 pw.classList.remove('hop');void pw.offsetWidth;pw.classList.add('hop');sfx(440+i*50,.08,'triangle');if(!overview)cam(true);setTimeout(stp,reduced?60:ms)};
 setTimeout(stp,150)}
 
@@ -452,17 +503,17 @@ if(card)return showCard();$('wPart').style.display='';$('cPart').style.display='
 function spin(){if(busy||!G||G.phase!=='spin')return;busy=true;$('bSpin').disabled=true;A();
 const n=cfg.cats.length,seg=2*Math.PI/n,idx=Math.floor(Math.random()*n),r0=rot;let last=-1;
 let tgt=-Math.PI/2-(idx+.5)*seg+(Math.random()-.5)*seg*.7;while(tgt<r0+8*Math.PI)tgt+=2*Math.PI;
-const T=reduced?300:4300,t0=performance.now();
+const T=reduced?300:4300,t0=performance.now(),ww=$('wheelWrap');if(!reduced){roffel(T/1000);ww.classList.add('spin')}
 const f=now=>{const p=Math.min(1,(now-t0)/T),e=1-Math.pow(1-p,4);rot=r0+(tgt-r0)*e;
-const sg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg);if(sg!==last){last=sg;sfx(1300,.025,'square')}
-drawWheel();if(p<1)requestAnimationFrame(f);else{rot=tgt%(2*Math.PI);busy=false;setTimeout(()=>{G.phase='card';G.card={ci:idx,raw:pick(idx)};saveG();render();sfx(660,.2);setTimeout(()=>sfx(990,.3),120);showCard()},600)}};
+const sg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg);if(sg!==last){last=sg;sfx(1300,.025,'square');if(!reduced)$('ptr').animate([{transform:'translateX(-50%) rotate(-22deg)'},{transform:'translateX(-50%)'}],{duration:140})}
+drawWheel();if(p<1)requestAnimationFrame(f);else{rot=tgt%(2*Math.PI);busy=false;ww.classList.remove('spin');const wr=ww.getBoundingClientRect();burst(wr.left+wr.width/2,wr.top+wr.height/2,14,['⭐','✨'],1);setTimeout(()=>{G.phase='card';G.card={ci:idx,raw:pick(idx)};saveG();render();sfx(660,.2);setTimeout(()=>sfx(990,.3),120);showCard()},600)}};
 requestAnimationFrame(f)}
 function pick(ci){const c=cfg.cats[ci],L=c?c.items.length:0;if(!L)return'Nog geen vragen in deze categorie. Voeg ze toe bij "Vragen".';
 G.used=G.used||{};let u=G.used[ci]||[];if(u.length>=L)u=[];const free=[];for(let i=0;i<L;i++)if(!u.includes(i))free.push(i);
 const i=free[Math.floor(Math.random()*free.length)];u.push(i);G.used[ci]=u;return c.items[i]}
 function cardParts(){const p=String(G.card.raw).split('|');return{q:p[0].trim(),a:(p[1]||'').trim(),O:(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).slice(0,4)}}
 function showCard(){const ci=Math.min(G.card.ci,cfg.cats.length-1),c=cfg.cats[ci],{q,a,O}=cardParts();if(G.card.kr!==G.card.raw){G.card.kr=G.card.raw;G.card.kind=G.card.ans=G.card.dl=null;if(telOn(G.turn)&&(a||O.length)){G.card.kind=O.length?'mc':'open';G.card.dl=Date.now()+TEL_T[G.card.kind]*1000}saveG()}
-G.card.ci=ci;stopTimer();$('wPart').style.display='none';const cp=$('cPart');cp.style.display='';cp.style.animation='none';void cp.offsetWidth;cp.style.animation='';
+G.card.ci=ci;stopTimer();$('wPart').style.display='none';const cp=$('cPart');cp.style.display='';cp.style.animation='none';const md=cp.parentElement;md.classList.remove('flip');void md.offsetWidth;if(!reduced)md.classList.add('flip');
 $('cCat').textContent=`${c.e} ${c.n}`;$('cCat').style.background=c.c;$('cWho').textContent=`Voor: ${G.teams[G.turn].name}`;
 $('cQ').textContent=q;$('cO').innerHTML=O.map(o=>`<li>${esc(o)}</li>`).join('');$('cA').textContent=fmtAns(a,O);$('cPh').textContent='';$('cA').style.display='none';$('bAns').style.display=a?'':'none';
 $('cT').textContent=c.t?`${c.t}s`:'';$('bTim').style.display=c.t?'':'none';
@@ -471,7 +522,7 @@ function stopTimer(){clearInterval(tid);tid=null;$('cT').classList.remove('end')
 function startTimer(){stopTimer();A();let s=cfg.cats[G.card.ci].t;$('cT').textContent=`${s}s`;
 tid=setInterval(()=>{s--;$('cT').textContent=`${s}s`;if(s>0&&s<=5)sfx(900,.06);if(s<=0){stopTimer();$('cT').textContent='Tijd!';$('cT').classList.add('end');[0,300,600].forEach(d=>setTimeout(()=>sfx(740,.28,'square'),d))}},1000)}
 function result(ok){stopTimer();show('oWheel',false);const t=G.teams[G.turn];telRes(G.turn,ok);G.card=null;G.phase='busy';
-if(ok){toast(`🎉 Gelukt!${cfg.bonus?` ${cfg.bonus} vakjes vooruit`:''}`);sfx(660,.15);setTimeout(()=>sfx(880,.15),120);setTimeout(()=>sfx(1320,.3),240)}else{toast('Helaas! Volgende team.');sfx(200,.4,'sawtooth')}
+if(ok){burst(innerWidth/2,innerHeight/2,28,['🎉','⭐','✨','🎄','❄️'],1);toast(`🎉 Gelukt!${cfg.bonus?` ${cfg.bonus} vakjes vooruit`:''}`);sfx(660,.15);setTimeout(()=>sfx(880,.15),120);setTimeout(()=>sfx(1320,.3),240)}else{toast('Helaas! Volgende team.');sfx(200,.4,'sawtooth')}
 if(ok&&cfg.bonus>0)setTimeout(()=>walk(t,cfg.bonus,()=>{if(t.pos===G.N)return win(t);setTimeout(nextTurn,500)}),600);else setTimeout(nextTurn,1000)}
 function nextTurn(){const n=G.teams.length;let wrapped=false;
 for(let g=0;g<n*3;g++){G.turn=(G.turn+1)%n;if(G.turn===0)wrapped=true;const t=G.teams[G.turn];if(t.skip>0){t.skip--;toast(`${t.fig} ${t.name} slaat een beurt over`);continue}break}
@@ -553,7 +604,7 @@ peer.on('disconnected',()=>{if(!peer.destroyed)setTimeout(()=>{try{peer.reconnec
 peer.on('error',e=>{if(e.type==='unavailable-id'&&tries++<6)setTimeout(mk,3000);else if(e.type!=='peer-unavailable'){telMsg('Koppelen lukt niet ('+e.type+'). Check het internet. Het spel werkt ook zonder telefoons.');no(e)}})};
 try{mk()}catch(e){no(e)}}))}
 function telIn(c,d){const j=+d.team;if(!(j>=0&&j<9))return;
-if(d.t==='hi'){conns[j]=c;lastSent[j]='';telPanel();if(G&&G.teams[j])toast(`📱 ${G.teams[j].name} is verbonden`);telSync();return}
+if(d.t==='hi'){conns[j]=c;lastSent[j]='';telPanel();const nm=G&&G.teams[j]?G.teams[j].name:TS.tn[j];if(nm)toast(`📱 ${nm} is verbonden`);telSync();return}
 if(!G||j!==G.turn||conns[j]!==c)return;const blocked=document.querySelector('.inter.show,#oSet.show,#oTel.show');
 if(d.t==='roll'&&G.phase==='roll'&&!busy&&!blocked&&!$('oWheel').classList.contains('show'))roll();
 else if(d.t==='spin'&&G.phase==='spin'&&!busy&&!blocked){if(!$('oWheel').classList.contains('show'))openWheel(false);spin()}
@@ -567,28 +618,32 @@ if(G&&G.phase==='card'&&G.card&&G.card.kind&&G.card.kr===G.card.raw&&$('oWheel')
 if(G.card.ans==null&&left<-2){G.card.ans='(geen antwoord)';saveG()}
 $('cPh').textContent=G.card.ans!=null?`📱 Antwoord ${nm}: ${fmtAns(G.card.ans,cardParts().O)}`:`📱 ${nm} denkt na… ${Math.max(0,left)}s`}}
 function telRes(j,ok){const c=conns[j];if(c&&c.open)try{c.send({t:'res',ok})}catch(e){}}
+function qrSvg(j){const q=qrcode(0,'M');q.addData(`${telBase()}#tel-${room}-${j}`);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+function charsQR(){if(!telBase())return;Promise.all([hostStart(),lib(LIBS.qr)]).then(()=>{if(cur!=='chars')return;TS.teams.forEach((_,j)=>{const e=$('cq'+j);if(e)e.innerHTML=`📱 Scan met één telefoon${qrSvg(j)}<span class="qs">${telOn(j)?'✅ Verbonden':'Nog niet verbonden'}</span>`})}).catch(()=>{})}
 function telPanel(){if(!$('oTel').classList.contains('show')||!window.qrcode||!peer||!peer.open)return;const n=G?G.teams.length:+$('tN').value,base=telBase();
-$('telQ').innerHTML=Array.from({length:n},(_,j)=>{const t=G&&G.teams[j],q=qrcode(0,'M');q.addData(`${base}#tel-${room}-${j}`);q.make();
-return`<div class="tq" style="border-color:${t?t.c:COLORS[j]}"><b>${t?FG(t.fig)+' '+esc(t.name):'Team '+(j+1)}</b>${q.createSvgTag({cellSize:6,margin:2,scalable:true})}<small>${telOn(j)?'✅ Verbonden':'Nog niet verbonden'}</small></div>`}).join('')}
+$('telQ').innerHTML=Array.from({length:n},(_,j)=>{const t=G&&G.teams[j];
+return`<div class="tq" style="border-color:${t?t.c:COLORS[j]}"><b>${t?FG(t.fig)+' '+esc(t.name):'Team '+(j+1)}</b>${qrSvg(j)}<small>${telOn(j)?'✅ Verbonden':'Nog niet verbonden'}</small></div>`}).join('')}
 function openTel(){show('oTel',true);if(!telBase()){$('telQ').innerHTML='';return telMsg('Telefoons werken alleen als het spel via de online link (GitHub Pages) open staat, niet als los bestand of binnen claude.ai. Het spel zelf werkt hier wel gewoon.')}
 telMsg('Elk team scant zijn eigen code met één telefoon (camera-app). Telefoon en laptop hebben internet nodig.');if(!(peer&&peer.open))$('telQ').innerHTML='<p>Verbinden met de koppeldienst…</p>';
 Promise.all([hostStart(),lib(LIBS.qr)]).then(telPanel).catch(()=>{$('telQ').innerHTML='';telMsg('Geen verbinding met de koppeldienst of geen internet. Het spel werkt ook zonder telefoons: gebruik dan de knoppen op de laptop.')})}
 $('bTel').onclick=openTel;$('bTelX').onclick=()=>show('oTel',false);
 $('bTelNew').onclick=()=>{newRoom();conns={};lastSent={};if(peer)try{peer.destroy()}catch(e){}peer=null;openTel()};
-if(!PH)setInterval(()=>{if(Object.keys(conns).length)telSync();if($('oTel').classList.contains('show'))telPanel()},1000);
+if(!PH)setInterval(()=>{if(Object.keys(conns).length)telSync();if($('oTel').classList.contains('show'))telPanel();if(cur==='chars')TS.teams.forEach((_,j)=>{const e=document.querySelector(`#cq${j} .qs`);if(e)e.textContent=telOn(j)?'✅ Verbonden':'Nog niet verbonden'})},1000);
 
 function phoneMain(){document.body.classList.add('phone');const code=PH[1],team=+PH[2],P=$('ph');let conn=null,pp=null,st={m:'con'},resU=0,resOk=0,typed='',key='',auto='',rT=null;
 const send=d=>{d.team=team;if(conn&&conn.open)try{conn.send(d)}catch(e){}};
+const snd=()=>ac&&ac.state==='running'?'':'<p class="snd">🔊 Tik één keer op het scherm, dan hoor je wanneer jullie aan de beurt zijn.</p>';
+document.addEventListener('pointerdown',()=>{const was=ac&&ac.state==='running';A();if(!was&&ac)ac.resume().then(()=>{key='';draw()}).catch(()=>{})});
 function draw(){let h,k;const s=st;
 if(Date.now()<resU){k='res';h=`<p style="font-size:90px;margin:20px 0 0">${resOk?'🎉':'😬'}</p><p style="font-size:32px"><b>${resOk?'Goed!':'Helaas!'}</b></p>`}
 else{k=[s.m,s.q,s.a,s.o,s.n].join('|');const hd=s.n?`<div class="tm" style="border-color:${esc(s.c)}">${FG(s.f)}<span>${esc(s.n)}</span></div>`:'';
-h={con:'<p>Verbinden met de tv…</p>',lost:'<p>Verbinding kwijt. Opnieuw verbinden…</p><p class="small">Blijft dit hangen? Scan de code op de tv opnieuw.</p>',pre:'<p>✅ Verbonden! Wacht tot het spel begint.</p>',
-wait:hd+`<p>⏳ <b>${esc(s.o||'')}</b> is aan de beurt.</p>`,roll:hd+'<p>Jullie zijn aan de beurt!</p><button class="pri big2" data-a="roll">🎲 Dobbel!</button>',
+h={con:'<p>Verbinden met de tv…</p>',lost:'<p>Verbinding kwijt. Opnieuw verbinden…</p><p class="small">Blijft dit hangen? Scan de code op de tv opnieuw.</p>',pre:'<p>✅ Verbonden! Wacht tot het spel begint.</p>'+snd(),
+wait:hd+`<p>⏳ <b>${esc(s.o||'')}</b> is aan de beurt.</p>`+snd(),roll:hd+'<p>Jullie zijn aan de beurt!</p><button class="pri big2" data-a="roll">🎲 Dobbel!</button>',
 spin:hd+'<button class="gold big2" data-a="spin">🎡 Draai het rad!</button>',tv:hd+'<p>👀 Kijk naar de tv!</p>',
 mc:hd+`<div class="tmr"></div><p>${esc(s.q||'')}</p><div class="mc">${(s.O||[]).map((o,i)=>`<button data-v="${'ABCD'[i]}"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')}</div>`,
 open:hd+`<div class="tmr"></div><p>${esc(s.q||'')}</p><textarea id="phT" maxlength="200" placeholder="Typ jullie antwoord"></textarea><button class="pri big2" data-a="send">Verstuur</button>`,
 sent:hd+`<p>📨 Verstuurd: <b>${esc(s.a||'')}</b></p><p>De hosts beoordelen jullie antwoord…</p>`,done:hd+'<p>🎉 Het spel is afgelopen! Kijk naar de tv.</p>'}[s.m]||hd}
-if(k!==key){key=k;P.innerHTML=h;const ta=$('phT');if(ta){ta.value=typed;ta.oninput=()=>typed=ta.value}}
+if(s.c)document.body.style.setProperty('--tc',s.c);if(k!==key){key=k;P.innerHTML=h;P.classList.remove('in');void P.offsetWidth;P.classList.add('in');const ta=$('phT');if(ta){ta.value=typed;ta.oninput=()=>typed=ta.value}}
 const tm=P.querySelector('.tmr');if(tm&&s.s!=null){const left=Math.max(0,s.s-Math.floor((Date.now()-s.at)/1000));tm.textContent=left+'s';tm.classList.toggle('end',left<=5);
 if(!left&&s.m==='open'&&auto!==s.q){auto=s.q;send({t:'ans',v:typed.trim()})}}}
 P.onclick=e=>{const b=e.target.closest('button');if(!b)return;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(x){}
@@ -597,7 +652,7 @@ else{const v=b.dataset.v||(b.dataset.a==='send'&&typed.trim());if(!v)return;auto
 function retry(){if(rT)return;if(st.m!=='con')st={m:'lost'};draw();rT=setTimeout(()=>{rT=null;start()},3000)}
 function link(){if(conn)try{conn.close()}catch(e){}conn=pp.connect(PID(code),{reliable:true});const c=conn;
 c.on('open',()=>send({t:'hi'}));c.on('close',()=>{if(c===conn)retry()});c.on('error',()=>{if(c===conn)retry()});
-c.on('data',d=>{if(d.t==='st'){const prev=st.m;st=d.s;st.at=Date.now();if(st.m==='roll'&&prev!=='roll'&&navigator.vibrate)navigator.vibrate(200);if(st.m!=='open')typed='';draw()}else if(d.t==='res'){resOk=d.ok;resU=Date.now()+3500;key='';draw();setTimeout(()=>{key='';draw()},3600)}})}
+c.on('data',d=>{if(d.t==='st'){const prev=st.m;st=d.s;st.at=Date.now();if(st.m==='roll'&&prev!=='roll'){if(navigator.vibrate)navigator.vibrate([150,80,150]);[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110))}if(st.m!=='open')typed='';draw()}else if(d.t==='res'){resOk=d.ok;resU=Date.now()+3500;if(d.ok)[660,880,1320].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110));else sfx(200,.4,'sawtooth');key='';draw();setTimeout(()=>{key='';draw()},3600)}})}
 function start(){if(conn&&conn.open)return;lib(LIBS.peer).then(()=>{if(pp&&!pp.destroyed&&pp.open)return link();if(pp)try{pp.destroy()}catch(e){}
 pp=new Peer();pp.on('open',link);pp.on('error',retry);pp.on('disconnected',retry)}).catch(retry)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!(conn&&conn.open))start()});
