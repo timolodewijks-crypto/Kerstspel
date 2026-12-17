@@ -99,16 +99,16 @@ button:disabled{opacity:.4;cursor:default}
 <h2 class="ttl">Wie speelt er mee?</h2>
 <div id="cloud"></div>
 <div class="row" style="justify-content:center;margin-top:18px"><button class="gold kolk" id="bKolk">🌀 Kolk ze de teams in!</button></div>
-<details class="panel" id="tSet"><summary>✏️ Namen en instellingen</summary><label>Namen (één per regel)<textarea id="tNames" rows="8" placeholder="Oma&#10;Opa">Esmee
-Niels
-Loes
-Nika
-Marloes
+<details class="panel" id="tSet"><summary>✏️ Namen en instellingen</summary><label>Namen (één per regel)<textarea id="tNames" rows="8" placeholder="Oma&#10;Opa">Mik
 Johan
-Britt
-Mik
 Maud
-Hannie</textarea></label><label>Aantal teams <select id="tN"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+Loes
+Marloes
+Britt
+Esmee
+Oma
+Niels
+Nika</textarea></label><label>Aantal teams <select id="tN"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>Minigame <select id="tMg"><option value="1" selected>Elke ronde</option><option value="2">Elke 2 rondes</option><option value="0">Uit</option></select></label>
 <label>Bord <select id="tLen"><option value="7">Kort: 24 vakjes (± 40 min)</option><option value="9">Normaal: 32 vakjes (± 1 uur)</option><option value="11">Lang: 40 vakjes (± 1,5 uur)</option><option value="13" selected>Kerstavond: 48 vakjes (± 2 uur)</option></select></label>
 </details>
 <div class="row nav"><button class="ghost" id="tBack">← Terug</button></div></div></section>
@@ -236,6 +236,8 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 <div class="row"><button class="ok" id="bOk"></button><button class="no" id="bNo">✗ Niet gelukt / klaar</button></div></div>
 </div></div>
 
+<div class="ov" id="oMg"><div class="mod" role="dialog" aria-modal="true"><h3 style="text-align:center">🎮 Minigame-tijd!</h3><div id="mgWin"><div id="mgReel"></div></div>
+<div id="mgRes"><p id="mgD"></p><p class="small" id="mgQ"></p><div class="row" id="mgB"></div></div><div class="row" id="mgGo" style="justify-content:center"><button class="gold big" id="bMg">Draai de minigame!</button></div></div></div>
 <div class="inter" id="inter"><div class="rays"></div><div class="ibox"><div class="logo"><span>Timo & Isa</span><b data-t="KERSTSPEL">KERSTSPEL</b></div><h2 id="iT"></h2><div id="iBody"></div><button class="pri big" id="iGo">Verder</button></div></div>
 
 <div class="ov" id="oSet"><div class="mod" role="dialog" aria-modal="true" style="width:min(100%,840px)"><h3>Categorieën & vragen</h3>
@@ -278,14 +280,27 @@ button:active:not(:disabled){transform:translateY(3px) scale(.97)}
 @keyframes bst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 70px)) rotate(var(--r));opacity:0}}
 /* VET: kaart + rad */
 #oWheel .mod{position:relative}
+#mgWin{position:relative;height:216px;overflow:hidden;border-radius:16px;background:#14324a;box-shadow:inset 0 0 0 4px var(--gold);margin:10px 0 14px}
+#mgWin::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#14324a,transparent 32%,transparent 68%,#14324a)}
+#mgWin::after{content:'';position:absolute;left:0;right:0;top:72px;height:72px;border-block:3px solid var(--gold);background:#f4c54226;pointer-events:none}
+#mgReel div{height:72px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(20px,2.4vw,28px);font-weight:600;white-space:nowrap}
+#mgD{font-size:clamp(17px,1.8vw,22px);line-height:1.4}#mgB button{border:3px solid}#mgB .mgx{color:#444;border-color:#bbb;background:#fff}
 #oWheel .mod.flip{animation:mflip .75s both}
 @keyframes mflip{0%{transform:perspective(1200px) rotateY(180deg) scale(.7);animation-timing-function:ease-in}45%{transform:perspective(1200px) rotateY(90deg) scale(.9);animation-timing-function:ease-out}78%{transform:perspective(1200px) rotateY(-10deg) scale(1.03)}100%{transform:none}}
 #oWheel .mod.flip::after{content:'🎄';position:absolute;inset:0;border-radius:20px;pointer-events:none;display:grid;place-items:center;font-size:120px;background:repeating-linear-gradient(45deg,#c8102e 0 18px,#e0283f 18px 36px);box-shadow:inset 0 0 0 10px var(--gold);animation:mback .75s linear forwards}
 @keyframes mback{0%,45%{opacity:1}45.1%,100%{opacity:0}}
 #wheelWrap{border-radius:50%;box-shadow:0 0 0 10px #8e1020,0 0 0 14px var(--gold),0 0 40px #f4c54288}
 #wheelWrap::before{content:'';position:absolute;inset:-12px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#fff6c2 0 3deg,#0000 3deg 15deg);-webkit-mask:radial-gradient(circle,#0000 calc(70.7% - 9px),#000 calc(70.7% - 8px));mask:radial-gradient(circle,#0000 calc(70.7% - 9px),#000 calc(70.7% - 8px))}
-#wheelWrap.spin::before{animation:blink .18s steps(2) infinite alternate}
 #ptr{transform-origin:50% 0;z-index:1}
+/* teamscherm op 1 pagina */
+#scrChars .wrap{max-width:1400px;padding:28px 16px 10px}
+#scrChars .ttl{font-size:clamp(30px,6vh,60px);margin-bottom:8px}
+#cCards{gap:12px}#cCards .tc{padding:10px;gap:6px}
+.mid{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}.mid>div:first-child{flex:1;display:grid;justify-items:center;gap:4px}
+.stagep{height:clamp(84px,16vh,150px)}.prev{font-size:clamp(50px,10vh,100px);margin-bottom:6px}
+#cCards .cq{margin-top:0;padding:4px;font-size:11px;line-height:1.2;width:clamp(86px,15vh,130px);flex:none}#cCards .cq svg{max-width:100%;margin-bottom:2px}
+.figs button{font-size:clamp(22px,4vh,30px);min-height:clamp(34px,6vh,46px)}
+#scrChars .nav{margin-top:10px}
 /* VET: telefoon */
 body.phone{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tc,#17664d) 75%,#0000),#0000 65%),radial-gradient(ellipse at 50% 30%,#17664d,#0b3326 55%,#061d15)}
 #ph.in>*{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
@@ -308,19 +323,17 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const COLORS=['#e63946','#2f80ed','#f4c542','#9b51e0','#2ecc71','#f2994a'];
 const FIGS=[['🦌','Rendier'],['⛄','Sneeuwpop'],['🧝','Elf'],['🐧','Pinguïn'],['🎅','Kerstman'],['🎄','Kerstboom'],['🍪','Koekje'],['⭐','Ster']];
 const DEF={bonus:2,cats:[
-{e:'🎄',n:'Kerstquiz',c:'#c0392b',t:0,items:['Uit welk land komt het kerstlied "Stille Nacht"? | C | Duitsland; Zwitserland; Oostenrijk; Nederland','Wat eten veel Japanners traditioneel met kerst? | A | Gefrituurde kip; Sushi; Kalkoen; Rendiervlees','In welk jaar kwam "Last Christmas" van Wham! uit? | B | 1982; 1984; 1987; 1990','Wat betekent "Feliz Navidad"? | D | Gelukkig nieuwjaar; Fijne feestdagen; Prettig weekend; Vrolijk kerstfeest','In welk land is de traditie van de kerstboom ontstaan? | Duitsland','Hoeveel rendieren trekken de slee van de Kerstman (zonder Rudolph)? | 8','Hoe heet het rendier met de rode neus? | Rudolph','In welke film blijft Kevin per ongeluk alleen thuis met kerst? | Home Alone','Welk land schenkt Londen elk jaar de kerstboom op Trafalgar Square? | Noorwegen','Waar staat de X in "Xmas" voor? | De Griekse letter chi, de eerste letter van Christus','Hoe heet de gierige hoofdpersoon uit A Christmas Carol? | Ebenezer Scrooge','In welke stad werd Jezus volgens de Bijbel geboren? | Bethlehem','Wat eten veel Japanners traditioneel met kerst? | KFC (gefrituurde kip)','Hoe heet het groene wezen dat kerst wil stelen? | De Grinch','Welke drie geschenken brachten de wijzen mee? | Goud, wierook en mirre','Op welke datum is Driekoningen? | 6 januari','Uit welk land komt het lied "Stille Nacht" oorspronkelijk? | Oostenrijk','In welk land staat het "officiële" dorp van de Kerstman, in Rovaniemi? | Finland','Hoe heet de sneeuwman uit Frozen? | Olaf','Wie zingt "All I Want for Christmas Is You"? | Mariah Carey','Van welke groep is "Last Christmas"? | Wham!','Onder welke plant mag je elkaar met kerst zoenen? | Maretak (mistletoe)','Wat zit er traditioneel in het midden van een kerststol? | Amandelspijs','Hoeveel punten heeft een sneeuwvlok? | 6']},
-{e:'🎭',n:'Uitbeelden',c:'#2f80ed',t:60,items:['De Kerstman zit vast in de schoorsteen','Een rendier dat leert vliegen','De kerstboom optuigen','Sneeuwballengevecht','Schaatsen op natuurijs','Een kalkoen braden','Cadeautjes inpakken met te weinig plakband','Oliebollen bakken','Home Alone','Vuurwerk afsteken','Een sneeuwpop bouwen','Een sneeuwengel maken','Gourmetten met de hele familie','Een kerstlied zingen met een kater']},
-{e:'✏️',n:'Tekenen',c:'#16a085',t:60,items:['Rendier','Sneeuwpop','Kerstkrans','Arrenslee','Iglo','Pinguïn','Kerststal','Peperkoekhuisje','Zuurstok','Maretak','De Kerstman op vakantie','Schaatser','Kerstboom met piek','Oliebol']},
-{e:'⏱️',n:'Opdracht',c:'#8e44ad',t:60,items:['Werk een koekje van je voorhoofd naar je mond, zonder handen.','Stapel in 1 minuut 10 plastic bekertjes tot een toren en weer terug.','Pak een teamgenoot in als sneeuwpop met wc-papier.','Noem in 30 seconden 10 kerstliedjes.','Noem 8 rendieren van de Kerstman (Rudolph telt niet).','Praat 30 seconden over kerst zonder "eh" te zeggen.','Breng een (onbreekbare) kerstbal op een lepel in je mond naar de overkant en terug.','Gooi 3 nootjes in een bekertje op 2 meter afstand.','Doe je beste Kerstman-lach. De rest van de familie bepaalt of het gelukt is.','Noem in 30 seconden 6 dingen die rood zijn in deze kamer.']},
-{e:'🎵',n:'Muziek',c:'#e67e22',t:30,items:['Neurie: Jingle Bells','Neurie: Last Christmas','Neurie: All I Want for Christmas Is You','Neurie: Feliz Navidad','Neurie: Let It Snow','Neurie: Rudolph the Red-Nosed Reindeer','Neurie: Driving Home for Christmas','Neurie: Stille Nacht','Neurie: Merry Christmas Everyone','Neurie: Santa Claus Is Coming to Town','Neurie: Rockin\' Around the Christmas Tree','Neurie: Do They Know It\'s Christmas?']},
-{e:'🔢',n:'Schatten',c:'#2c3e50',t:0,items:['Hoeveel toetsen heeft een piano? | 88 (binnen 10% = goed)','Hoeveel botten heeft een volwassen mens? | 206 (binnen 10% = goed)','Hoe hoog is de Eiffeltoren in meters? | Ongeveer 330 m (binnen 10% = goed)','Hoeveel kilometer is het van Amsterdam naar de Noordpool? | Ongeveer 4.200 km (binnen 10% = goed)','Hoeveel minuten zitten er in een dag? | 1.440 (binnen 10% = goed)','Hoeveel landen zijn lid van de EU? | 27 (binnen 10% = goed)','Hoeveel inwoners heeft Nederland ongeveer? | Ongeveer 18 miljoen (binnen 10% = goed)','Hoe lang is de Afsluitdijk? | Ongeveer 32 km (binnen 10% = goed)','Hoe oud zijn de oudste en jongste aanwezige samen? | Vraag het na!','Hoeveel cadeautjes liggen er onder de boom? | Tel na!']},
+{e:'🎆',n:'2026-quiz',c:'#c0392b',t:0,items:['In welke landen werd het WK voetbal 2026 gespeeld? | A | VS, Canada en Mexico; Brazilië en Argentinië; Spanje, Portugal en Marokko; Saudi-Arabië','Met hoeveel landen deed het WK voetbal 2026 mee? | C | 32; 40; 48; 64','In welk land waren de Olympische Winterspelen 2026? | B | Zwitserland; Italië; Frankrijk; Oostenrijk','Welke twee plaatsen organiseerden samen de Winterspelen 2026? | Milaan en Cortina d\'Ampezzo','Welk land voerde op 1 januari 2026 de euro in? | D | Polen; Roemenië; Tsjechië; Bulgarije','In welke stad was het Songfestival 2026? | A | Wenen; Bazel; Malmö; Liverpool','Hoeveel jaar bestonden de Verenigde Staten op 4 juli 2026? | 250 jaar','In welk stadion was de WK-finale van 2026? | B | Rose Bowl; MetLife Stadium (New Jersey); Estadio Azteca; SoFi Stadium']},
 {e:'👪',n:'Familie',c:'#b8336a',t:0,items:['Wie in deze kamer is het langst getrouwd of samen?','Wie heeft als laatste zijn of haar rijbewijs gehaald?','Wat is het lievelingseten van de persoon links van je?','Wie was vroeger het ondeugendste kind? De ouderen beslissen.','Vertel je leukste kerstherinnering met deze familie.','Wie is het verst op vakantie geweest dit jaar?','Raad de middelste naam van iemand die de anderen aanwijzen.','Wie kan het best koken in deze familie? Stem!']},
-{e:'🎁',n:'Verrassing',c:'#d4a017',t:0,items:['Verrassing! Ga 3 vakjes vooruit (met de + knop).','Pech! Ga 2 vakjes terug (met de − knop).','Kies een ander team dat 2 vakjes terug moet.','Wissel van plek met het team dat het verst achter staat.','Zing met je hele team een kerstlied. Lukt het? Dan 2 vakjes vooruit.','Geef iemand in de kamer een gemeend compliment en ga 1 vakje vooruit.','Iedereen schuift één plek op aan tafel!','Kies: een ander team 1 vakje terug, of jullie 1 vakje vooruit.']}]};
+{e:'🍷',n:'Drank',c:'#7b2d26',t:30,items:['Wat is het hoofdingrediënt van advocaat? | A | Eieren; Melk; Room; Amandelen','Welke bes geeft gin en jenever hun smaak? | C | Bosbes; Vlierbes; Jeneverbes; Cranberry','Van welke plant wordt tequila gemaakt? | B | Cactus; Agave; Suikerriet; Aloë vera','Uit welk land komt sake? | Japan','Wat zit er naast wodka en limoen in een Moscow Mule? | Gemberbier','Uit welk land komt glühwein oorspronkelijk? | D | Oostenrijk; Zwitserland; Frankrijk; Duitsland','Van welk graan wordt Schotse whisky meestal gemaakt? | Gerst','Welke Nederlandse drank bestaat in een "jonge" en een "oude" versie? | Jenever','Noem in 30 seconden 8 biermerken.','Blind proeven: de hosts schenken iets in. Raad wat het is.','Noem in 30 seconden 6 cocktails.']},
+{e:'🎵',n:'Muziek',c:'#e67e22',t:30,items:['Neurie: Jingle Bells','Neurie: Last Christmas','Neurie: All I Want for Christmas Is You','Neurie: Feliz Navidad','Neurie: Let It Snow','Neurie: Rudolph the Red-Nosed Reindeer','Neurie: Driving Home for Christmas','Neurie: Stille Nacht','Neurie: Merry Christmas Everyone','Neurie: Santa Claus Is Coming to Town','Neurie: Rockin\' Around the Christmas Tree','Neurie: Do They Know It\'s Christmas?']}]};
 
 let cfg=store.get('kgb-cfg');if(!cfg||!Array.isArray(cfg.cats)||cfg.cats.length<2)cfg=clone(DEF);
+if(store.get('kgb-v')!==2){const o=cfg;cfg=clone(DEF);(o.cats||[]).forEach(m=>{const c=cfg.cats.find(x=>x.n===m.n);if(c)c.items=[...new Set([...c.items,...(m.items||[])])]});store.set('kgb-cfg',cfg);store.set('kgb-v',2)}
 let G=store.get('tik-game');if(!G||!Array.isArray(G.teams)||!G.s)G=null;
 let muted=!!store.get('tik-mute');
 let SP={},busy=false,rot=0,overview=true,lastRz=0,draft=null,tid=null,defArm=false,cur='start',rx=0,ry=0;
+const FIXED=[['Mik','Johan'],['Maud','Loes'],['Marloes','Britt','Esmee'],['Oma','Niels','Nika']];
 const TS={teams:[[],[],[],[]],tn:[],figs:[],s:13};
 const EDITOR=true; /* familieversie: zet op false, dan verdwijnt ⚙️ Vragen */
 function ensureMusic(){if(!muted&&!master)playSong(JINGLE,true)}
@@ -382,7 +395,7 @@ const nameList=()=>$('tNames').value.split('\n').map(s=>s.trim()).filter(Boolean
 function renderBalls(){$('cloud').innerHTML=nameList().map((m,i)=>`<div class="orn" style="--h:${18+(i*37)%70}px;animation-delay:${(-(i*.7)%2.6).toFixed(1)}s"><i></i><b style="--c:${COLORS[i%COLORS.length]};animation-delay:${(i*.07).toFixed(2)}s">${esc(m)}</b></div>`).join('')||'<p>Vul hieronder namen in.</p>'}
 function kolk(){const nm=nameList(),n=+$('tN').value;if(!nm.length)return toast('Vul eerst namen in.');
 const a=[...nm];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-TS.teams=Array.from({length:n},()=>[]);a.forEach((m,i)=>TS.teams[i%n].push(m));TS.s=+$('tLen').value;TS.tn=[];
+const ky=x=>x.map(m=>m.toLowerCase()).sort().join('|');if(ky(nm)===ky(FIXED.flat()))TS.teams=FIXED.map(t=>[...t]);else{TS.teams=Array.from({length:n},()=>[]);a.forEach((m,i)=>TS.teams[i%n].push(m))}TS.s=+$('tLen').value;TS.tn=[];
 const fin=()=>{$('bKolk').disabled=false;go('chars');renderChars()};if(reduced)return fin();
 $('bKolk').disabled=true;const cr=$('cloud').getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+Math.min(cr.height,innerHeight-cr.top)/2,v=$('vtx');
 v.style.left=cx+'px';v.style.top=cy+'px';v.classList.add('on');let w=0;const wi=setInterval(()=>{sfx(160+w*45,.22,'sawtooth');if(++w>14)clearInterval(wi)},150);
@@ -394,7 +407,7 @@ last.onfinish=()=>{clearInterval(wi);sfx(660,.25);setTimeout(()=>sfx(990,.4),120
 /* ---------- figuren ---------- */
 function renderChars(){const n=TS.teams.length;TS.figs.length=Math.min(TS.figs.length,n);const pool=[...TNAMES].sort(()=>Math.random()-.5);
 for(let i=0;i<n;i++){if(TS.figs[i]==null)TS.figs[i]=i%FIGS.length;if(!TS.tn[i])TS.tn[i]=pool[i]}
-$('cCards').innerHTML=TS.teams.map((ms,i)=>`<div class="tc ch" style="--c:${COLORS[i]};--d:${(i*.15).toFixed(2)}s"><div class="nmrow"><input class="tn" value="${esc(TS.tn[i])}" aria-label="Naam team ${i+1}"><button data-r="${i}" title="Verzin een naam" aria-label="Verzin een teamnaam">🎲</button></div><div class="mem">${ms.map((m,k)=>`<span style="--k:${k}">${esc(m)}</span>`).join('')||'<em>geen spelers</em>'}</div><div class="stagep"><div class="prev" id="pv${i}">${FG(FIGS[TS.figs[i]][0])}</div></div><span class="fname" id="fn${i}">${FIGS[TS.figs[i]][1]}</span><div class="figs">${FIGS.map((f,k)=>`<button data-t="${i}" data-f="${k}" aria-pressed="${k===TS.figs[i]}" title="${f[1]}" aria-label="${f[1]}">${FG(f[0])}</button>`).join('')}</div><div class="cq" id="cq${i}"></div></div>`).join('');markTaken();charsQR()}
+$('cCards').innerHTML=TS.teams.map((ms,i)=>`<div class="tc ch" style="--c:${COLORS[i]};--d:${(i*.15).toFixed(2)}s"><div class="nmrow"><input class="tn" value="${esc(TS.tn[i])}" aria-label="Naam team ${i+1}"><button data-r="${i}" title="Verzin een naam" aria-label="Verzin een teamnaam">🎲</button></div><div class="mem">${ms.map((m,k)=>`<span style="--k:${k}">${esc(m)}</span>`).join('')||'<em>geen spelers</em>'}</div><div class="mid"><div><div class="stagep"><div class="prev" id="pv${i}">${FG(FIGS[TS.figs[i]][0])}</div></div><span class="fname" id="fn${i}">${FIGS[TS.figs[i]][1]}</span></div><div class="cq" id="cq${i}"></div></div><div class="figs">${FIGS.map((f,k)=>`<button data-t="${i}" data-f="${k}" aria-pressed="${k===TS.figs[i]}" title="${f[1]}" aria-label="${f[1]}">${FG(f[0])}</button>`).join('')}</div></div>`).join('');markTaken();charsQR()}
 function markTaken(){document.querySelectorAll('#cCards button[data-f]').forEach(b=>{const t=+b.dataset.t,k=+b.dataset.f;b.classList.toggle('taken',TS.figs.some((f,j)=>j!==t&&f===k));b.setAttribute('aria-pressed',TS.figs[t]===k)})}
 function pickFig(i,k){const j=TS.figs.indexOf(k);if(j>-1&&j!==i){TS.figs[j]=TS.figs[i];const q=$('pv'+j);q.innerHTML=FG(FIGS[TS.figs[j]][0]);$('fn'+j).textContent=FIGS[TS.figs[j]][1];toast(`Gewisseld met ${$('cCards').querySelectorAll('.tn')[j].value}!`)}TS.figs[i]=k;const p=$('pv'+i);p.innerHTML=FG(FIGS[k][0]);p.classList.remove('pick');void p.offsetWidth;p.classList.add('pick');$('fn'+i).textContent=FIGS[k][1];markTaken();[523,659,784,1047].forEach((f,j)=>setTimeout(()=>sfx(f,.12,'triangle'),j*70))}
 
@@ -455,16 +468,16 @@ function sizeDie(){const w=$('cube').offsetWidth/2||43;document.querySelectorAll
 /* ---------- spelverloop ---------- */
 function render(){if(!G)return;const t=G.teams[G.turn];
 $('who').innerHTML=G.phase==='done'?'<b style="padding:8px">Spel afgelopen 🎉</b>':`<span class="wf" style="border-color:${t.c}">${FG(t.fig)}</span><div><small>Ronde ${G.round}</small><b>${esc(t.name)}</b><small>${G.phase==='roll'?'is aan de beurt':G.phase==='spin'?'mag het rad draaien':'is bezig…'}</small></div>`;
-$('teams').innerHTML=G.teams.map((x,j)=>`<li class="${j===G.turn?'on':''}"><span>${FG(x.fig)}</span><span class="nm">${esc(x.name)}${x.skip?` (${x.skip}× over)`:''}</span><span>${x.pos}</span><button data-i="${j}" data-d="-1" aria-label="${esc(x.name)} 1 vakje terug">−</button><button data-i="${j}" data-d="1" aria-label="${esc(x.name)} 1 vakje vooruit">+</button></li>`).join('');
+$('teams').innerHTML=G.teams.map((x,j)=>`<li class="${j===G.turn?'on':''}"><span>${FG(x.fig)}</span><span class="nm">${esc(x.name)}${x.skip?` (${x.skip}× over)`:''}${x.dbl?' 🎲🎲':''}</span><span>${x.pos}</span><button data-i="${j}" data-d="-1" aria-label="${esc(x.name)} 1 vakje terug">−</button><button data-i="${j}" data-d="1" aria-label="${esc(x.name)} 1 vakje vooruit">+</button></li>`).join('');
 $('bRoll').disabled=busy||(G.phase!=='roll'&&G.phase!=='spin');$('bRoll').textContent=G.phase==='spin'?'Rad!':'Gooi!';place();telSync()}
 
 function burst(x,y,n,ch,big){if(reduced)return;const w=document.createElement('div');w.className='bst';w.style.cssText=`left:${x}px;top:${y}px;--rs:${big?14:7};--fs:${big?34:24}px`;let h='';for(let i=0;i<n;i++){const a=Math.random()*6.283,d=(big?170:70)+Math.random()*(big?230:80);h+=`<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px;--r:${Math.round(Math.random()*540-270)}deg;animation-delay:${(Math.random()*.1).toFixed(2)}s">${ch[i%ch.length]}</i>`}w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),1400)}
 function diceFx(r){const s=$('scrGame'),b=$('bigN');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');b.textContent=r;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');burst(innerWidth/2,innerHeight*.42,18,['⭐','✨','🌟'],1);[523,784,1047].forEach((f,i)=>setTimeout(()=>sfx(f,.22,'triangle'),i*90))}
-let nzB;function roffel(T){if(muted)return;const a=A();if(!a)return;try{if(!nzB){nzB=a.createBuffer(1,Math.floor(a.sampleRate*.06),a.sampleRate);const d=nzB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;f.connect(a.destination);const n0=a.currentTime+.02;for(let t=0;t<T-.3;t+=.05){const s=a.createBufferSource(),g=a.createGain();s.buffer=nzB;g.gain.value=.06+.16*t/T;s.connect(g);g.connect(f);s.start(n0+t)}}catch(e){}}
+function roffel(T){if(muted)return;const a=A();if(!a)return;try{const sr=a.sampleRate,L=Math.floor(sr*Math.max(.1,T-.3)),b=a.createBuffer(1,L,sr),d=b.getChannelData(0),hit=Math.floor(sr*.05);for(let i=0;i<L;i++){const k=i%hit;d[i]=(Math.random()*2-1)*(1-k/hit)*(.08+.22*i/L)}const s=a.createBufferSource(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.7;s.buffer=b;s.connect(f);f.connect(a.destination);s.start()}catch(e){}}
 function roll(){if(!G||busy)return;if(G.phase==='spin')return openWheel(false);if(G.phase!=='roll')return;
 busy=true;overview=false;cam();render();A();
-const r=1+Math.floor(Math.random()*6),[fx,fy]=FACE[r],a0=rx,b0=ry;rx=Math.ceil(rx/360)*360+1080+fx;ry=Math.ceil(ry/360)*360+720+fy;
-throwDie(a0,b0,()=>{const t=G.teams[G.turn];diceFx(r);toast(`${t.name} gooit ${r}!`);setTimeout(()=>walk(t,r,()=>land(t,r,0)),500)})}
+const r1=1+Math.floor(Math.random()*6),tt=G.teams[G.turn],d2=tt.dbl?1+Math.floor(Math.random()*6):0,r=r1+d2;tt.dbl=0;const[fx,fy]=FACE[r1],a0=rx,b0=ry;rx=Math.ceil(rx/360)*360+1080+fx;ry=Math.ceil(ry/360)*360+720+fy;
+throwDie(a0,b0,()=>{const t=G.teams[G.turn];diceFx(r);toast(d2?`🎲🎲 ${t.name} gooit ${r1} + ${d2} = ${r}!`:`${t.name} gooit ${r}!`);setTimeout(()=>walk(t,r,()=>land(t,r,0)),500)})}
 function throwDie(a0,b0,cb){const W=document.querySelector('.dieW'),L=W.querySelector('.lift'),S=W.querySelector('.dsh'),C=$('cube');C.style.transition='none';
 if(reduced){C.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;return setTimeout(cb,200)}
 const b=W.getBoundingClientRect(),dx=innerWidth*.5+Math.min(300,innerWidth*.2)-(b.left+b.width/2),dy=innerHeight*.74-(b.top+b.height/2),t0=performance.now(),T=1.6;let h=0,v=1050,bn=0,last=t0;W.classList.add('fly');
@@ -495,17 +508,17 @@ function drawWheel(){const s=cv.clientWidth;if(!s)return;const d=window.devicePi
 cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,s,s);const r=s/2,n=cfg.cats.length,seg=2*Math.PI/n;
 cfg.cats.forEach((c,i)=>{const a=rot+i*seg;cx.beginPath();cx.moveTo(r,r);cx.arc(r,r,r-4,a,a+seg);cx.closePath();cx.fillStyle=c.c;cx.fill();cx.strokeStyle='#fbf3e4';cx.lineWidth=3;cx.stroke();
 cx.save();cx.translate(r,r);cx.rotate(a+seg/2);cx.textAlign='right';cx.textBaseline='middle';cx.fillStyle='#fff';cx.font=`600 ${Math.max(11,Math.min(22,s/20))}px Fredoka, sans-serif`;
-let txt=c.n;if(txt.length>13)txt=txt.slice(0,12)+'…';cx.fillText(txt+' '+c.e,r-16,0);cx.restore()});
+if(n<=4){cx.translate(r*.56,0);cx.rotate(-(a+seg/2));cx.textAlign='center';cx.font=`${r*.3}px serif`;cx.fillText(c.e,0,-r*.06);cx.font=`600 ${Math.max(12,r*.09)}px Fredoka, sans-serif`;cx.fillText(c.n,0,r*.2)}else{let txt=c.n;if(txt.length>13)txt=txt.slice(0,12)+'…';cx.fillText(txt+' '+c.e,r-16,0)}cx.restore()});
 cx.beginPath();cx.arc(r,r,r*.13,0,2*Math.PI);cx.fillStyle='#fbf3e4';cx.fill();cx.font=`${r*.14}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('⭐',r,r+1)}
 const ro=new ResizeObserver(drawWheel);ro.observe(cv);
 function openWheel(card){if(!G)return;const t=G.teams[G.turn];show('oWheel',true);
 if(card)return showCard();$('wPart').style.display='';$('cPart').style.display='none';$('wWho').textContent=`${t.fig} ${t.name} draait het rad`;$('bSpin').disabled=false;drawWheel();$('bSpin').focus()}
 function spin(){if(busy||!G||G.phase!=='spin')return;busy=true;$('bSpin').disabled=true;A();
-const n=cfg.cats.length,seg=2*Math.PI/n,idx=Math.floor(Math.random()*n),r0=rot;let last=-1;
+const n=cfg.cats.length,seg=2*Math.PI/n,idx=Math.floor(Math.random()*n),r0=rot;let last=-1,lt=0;
 let tgt=-Math.PI/2-(idx+.5)*seg+(Math.random()-.5)*seg*.7;while(tgt<r0+8*Math.PI)tgt+=2*Math.PI;
 const T=reduced?300:4300,t0=performance.now(),ww=$('wheelWrap');if(!reduced){roffel(T/1000);ww.classList.add('spin')}
 const f=now=>{const p=Math.min(1,(now-t0)/T),e=1-Math.pow(1-p,4);rot=r0+(tgt-r0)*e;
-const sg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg);if(sg!==last){last=sg;sfx(1300,.025,'square');if(!reduced)$('ptr').animate([{transform:'translateX(-50%) rotate(-22deg)'},{transform:'translateX(-50%)'}],{duration:140})}
+const sg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg);if(sg!==last){last=sg;if(now-lt>75){lt=now;sfx(1300,.025,'square');if(!reduced)$('ptr').animate([{transform:'translateX(-50%) rotate(-22deg)'},{transform:'translateX(-50%)'}],{duration:140})}}
 drawWheel();if(p<1)requestAnimationFrame(f);else{rot=tgt%(2*Math.PI);busy=false;ww.classList.remove('spin');const wr=ww.getBoundingClientRect();burst(wr.left+wr.width/2,wr.top+wr.height/2,14,['⭐','✨'],1);setTimeout(()=>{G.phase='card';G.card={ci:idx,raw:pick(idx)};saveG();render();sfx(660,.2);setTimeout(()=>sfx(990,.3),120);showCard()},600)}};
 requestAnimationFrame(f)}
 function pick(ci){const c=cfg.cats[ci],L=c?c.items.length:0;if(!L)return'Nog geen vragen in deze categorie. Voeg ze toe bij "Vragen".';
@@ -527,9 +540,32 @@ if(ok&&cfg.bonus>0)setTimeout(()=>walk(t,cfg.bonus,()=>{if(t.pos===G.N)return wi
 function nextTurn(){const n=G.teams.length;let wrapped=false;
 for(let g=0;g<n*3;g++){G.turn=(G.turn+1)%n;if(G.turn===0)wrapped=true;const t=G.teams[G.turn];if(t.skip>0){t.skip--;toast(`${t.fig} ${t.name} slaat een beurt over`);continue}break}
 G.phase='roll';const after=()=>{render();overview=true;cam(.8);setTimeout(()=>{if(G.phase!=='roll'||busy)return;overview=false;cam(1.4);render()},850)};
-if(wrapped){G.round++;saveG();render();overview=true;cam();setTimeout(()=>showInter(`Stand na ronde ${G.round-1}`,standings(),WISH,after),1000)}else{saveG();after()}}
+if(wrapped){G.round++;saveG();render();overview=true;cam();setTimeout(()=>showInter(`Stand na ronde ${G.round-1}`,standings(),WISH,()=>{const e=G.mg??1;if(e&&(G.round-1)%e===0)mgOpen(after);else after()}),1000)}else{saveG();after()}}
 function win(t){G.phase='done';saveG();render();overview=true;cam();confetti();
 setTimeout(()=>showInter(`🏆 ${t.name} wint!`,standings(),JINGLE,()=>{go('start');playSong(JINGLE,true)},true,0,'Terug naar start'),1300)}
+
+/* ---------- minigames ---------- */
+const MG=[['🍡','Marshmallowtoren','Drie marshmallows liggen plat. Stapel ze op elkaar met je handen op je rug: alleen je mond mag je gebruiken. 1 speler per team.'],
+['🧻','Glas op de wc-rol','Rol per team een wc-rol uit over de tafel, met een glas op het papier. Trek het glas naar je toe zonder dat het papier scheurt.'],
+['🎈','Trui en ballon','Trek een trui aan en houd ondertussen een ballon in de lucht. De ballon mag de grond niet raken. Wie de trui als eerste helemaal aan heeft, wint.'],
+['🥳','Fluitjesbekers','Bekers op een rij met pingpongballetjes erop, 1 speler per rij. Blaas met een feestfluitje alle balletjes eraf en stapel dan alle bekers op 1 stapel.'],
+['🍭','Zuurstok hengelen','Leeg bierflesje in het midden, aan beide kanten 1 persoon. Hengel samen een zuurstok aan een lint of draad in het flesje.'],
+['🥁','Blind marcheren','Per team 1 speler, geblinddoekt in een vierkant van tape. Marcheer 1 minuut lang. Wie het dichtst bij het vierkant blijft, wint.'],
+['⛄','Blinde sneeuwman','Houd een kartonnen bordje op je hoofd en teken er een sneeuwpop op. De hosts kiezen de mooiste.'],
+['🥛','Niet laten overlopen','Om de beurt water in hetzelfde glas schenken. Het team dat het glas laat overlopen, verliest!',1],
+['🏓','Klap op de stuit','Een host stuitert een pingpongbal. Klap alleen als de bal echt stuitert. Klap je bij een nepworp, dan ben je af.'],
+['🕯️','Kaarsje uitwapperen','Wapper met een papieren bordje in je mond een waxinelichtje uit. Wie het eerst uit heeft, wint.']];
+let mgCb=null,mgI=0;const RH=72;
+function mgOpen(cb){mgCb=cb;busy=true;$('mgRes').style.display='none';$('mgGo').style.display='';$('bMg').disabled=false;
+$('mgReel').innerHTML=Array.from({length:60},(_,k)=>`<div>${MG[k%10][0]} ${MG[k%10][1]}</div>`).join('');$('mgReel').style.transform=`translateY(${RH-(50+mgI)*RH}px)`;show('oMg',true);$('bMg').focus()}
+function mgSpin(){$('bMg').disabled=true;A();G.mgU=G.mgU||[];if(G.mgU.length>=10)G.mgU=[];const fr=[];for(let i=0;i<10;i++)if(!G.mgU.includes(i))fr.push(i);
+const k=fr[Math.floor(Math.random()*fr.length)];G.mgU.push(k);saveG();const y0=RH-(50+mgI)*RH,y1=RH-(10+k)*RH,T=reduced?300:4500,t0=performance.now();let lr=-1,lt=0;if(!reduced)roffel(T/1000);
+const f=now=>{const p=Math.min(1,(now-t0)/T),y=y0+(y1-y0)*(1-Math.pow(1-p,4));$('mgReel').style.transform=`translateY(${y}px)`;const row=Math.floor(y/RH);if(row!==lr){lr=row;if(now-lt>75){lt=now;sfx(1300,.025,'square')}}
+if(p<1)return requestAnimationFrame(f);mgI=k;sfx(660,.2);setTimeout(()=>sfx(990,.3),120);const wr=$('mgWin').getBoundingClientRect();burst(wr.left+wr.width/2,wr.top+wr.height/2,14,['⭐','✨'],1);mgShow(k)};requestAnimationFrame(f)}
+function mgShow(k){const m=MG[k];$('mgGo').style.display='none';$('mgRes').style.display='';$('mgD').innerHTML=`<b>${m[0]} ${m[1]}</b><br>${m[2]}`;
+$('mgQ').textContent=m[3]?'Welk team verliest? Dat team gaat 3 vakjes terug.':'Welk team wint? Dat team gooit de volgende beurt met 2 dobbelstenen.';
+$('mgB').innerHTML=G.teams.map((t,j)=>`<button data-j="${j}" style="border-color:${t.c}">${m[3]?'💦':'🏆'} ${esc(t.name)}</button>`).join('')+`<button class="mgx" data-j="-1">Niemand / overslaan</button><button class="mgx" data-j="-2">🔄 Ander minigame</button>`;$('mgB').dataset.l=m[3]?1:0}
+function mgDone(){show('oMg',false);busy=false;const c=mgCb;mgCb=null;render();if(c)c()}
 
 /* ---------- tussenschermen ---------- */
 let interCb=null,interT=null,interClosed=0,noFade=false;
@@ -542,7 +578,7 @@ const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-Math.random()*c
 const f=now=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a)*1.5;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore()});if(now-t0<7000)requestAnimationFrame(f);else c.style.display='none'};requestAnimationFrame(f)}
 
 function createGame(){readTeamInputs();const s=TS.s,N=4*(s-1)-1;
-G={s,N,teams:TS.teams.map((ms,i)=>({name:(TS.tn[i]||'').trim()||`Team ${i+1}`,c:COLORS[i],fig:FIGS[TS.figs[i]][0],ms,pos:0,skip:0})),turn:0,round:1,phase:'roll',used:{},card:null};saveG();enterGame(true)}
+G={s,N,teams:TS.teams.map((ms,i)=>({name:(TS.tn[i]||'').trim()||`Team ${i+1}`,c:COLORS[i],fig:FIGS[TS.figs[i]][0],ms,pos:0,skip:0})),turn:0,round:1,phase:'roll',used:{},card:null,mg:+$('tMg').value};saveG();enterGame(true)}
 function enterGame(fresh){SP=specials(G.N);if(room&&telBase())hostStart().catch(()=>{});stopMusic();go('game');buildBoard();sizeDie();overview=true;lastRz=0;cam(true);render();
 if(fresh){noFade=true;showInter('Het spel wordt geladen…','<div class="bar"><i></i></div>',JINGLE,()=>showInter('Ronde 1',standings(),WISH,()=>{render();tour(()=>intro(()=>{overview=false;cam(1.6);render()}))}),false,2400);}
 else setTimeout(()=>{if(G.phase==='busy')G.phase='roll';overview=G.phase==='done';cam();render();if(G.phase==='card'&&G.card)openWheel(true);else if(G.phase==='spin')openWheel(false)},120)}
@@ -560,7 +596,10 @@ $('bPlay').onclick=()=>{A();ensureMusic();go('teams');renderBalls()};
 $('bResume').onclick=()=>{A();if(G)enterGame(false)};
 $('bQs2').onclick=openSet;if(!EDITOR)$('bQs2').style.display='none';
 document.querySelectorAll('.mute').forEach(b=>b.onclick=()=>{A();setMute(!muted)});
-$('bKolk').onclick=kolk;$('tNames').oninput=renderBalls;
+$('bKolk').onclick=kolk;$('bMg').onclick=mgSpin;
+$('mgB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(j===-2){mgOpen(mgCb);return}if(j<0)return mgDone();const t=G.teams[j];
+if($('mgB').dataset.l==='1'){show('oMg',false);toast(`💦 ${t.name} gaat 3 vakjes terug`);sfx(200,.4,'sawtooth');walkTo(t,Math.max(0,t.pos-3),()=>{busy=true;mgDone()},420)}
+else{t.dbl=1;saveG();burst(innerWidth/2,innerHeight/2,28,['🏆','🎲','⭐','✨'],1);toast(`🏆 ${t.name} wint en gooit straks met 2 dobbelstenen!`);sfx(660,.15);setTimeout(()=>sfx(1320,.3),150);mgDone()}};$('tNames').oninput=renderBalls;
 $('tBack').onclick=()=>go('start');
 $('cCards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!=null){const inp=b.previousElementSibling;inp.value=rnd(TNAMES.filter(x=>x!==inp.value));inp.classList.remove('jig');void inp.offsetWidth;inp.classList.add('jig');sfx(880,.1);return}if(b.dataset.f!=null)pickFig(+b.dataset.t,+b.dataset.f)};
 $('cBack').onclick=()=>{readTeamInputs();go('teams');renderBalls()};$('cGo').onclick=createGame;
