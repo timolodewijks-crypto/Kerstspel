@@ -121,6 +121,12 @@ Nika</textarea></label><label>Aantal teams <select id="tN"><option>2</option><op
 <style>
 #stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1600px;overflow:hidden;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,#0000),radial-gradient(2px 2px at 78% 12%,#fff,#0000),radial-gradient(1.5px 1.5px at 33% 8%,#fffc,#0000),radial-gradient(2px 2px at 88% 40%,#fffb,#0000),radial-gradient(1.5px 1.5px at 6% 52%,#fffa,#0000),radial-gradient(2px 2px at 60% 22%,#fff,#0000),radial-gradient(ellipse at 50% 0%,#3d6fb0,#1a3560 45%,#0c1a33 80%)}
 body.ingame .fl{z-index:3}
+/* ACHTERGROND: noorderlicht, maan, dorp (2D, buiten het 3D-bord) */
+#plane,#plane2{z-index:1}
+#stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 84% 20%,#fffbe8 0 3.2vmin,#fff6c855 3.6vmin,#fff6c822 7vmin,#0000 12vmin),radial-gradient(ellipse 34% 7% at 22% 13%,#5dffb8aa,#0000 70%),radial-gradient(ellipse 30% 10% at 30% 19%,#3dffb066,#0000 72%),radial-gradient(ellipse 28% 6% at 58% 8%,#b48cff88,#0000 70%),radial-gradient(ellipse 22% 9% at 46% 15%,#5dffb855,#0000 70%),radial-gradient(ellipse 25% 7% at 8% 26%,#3dd9ff66,#0000 70%);animation:aur 14s ease-in-out infinite alternate}
+@keyframes aur{from{opacity:.75;transform:translateX(-2%)}to{opacity:1;transform:translateX(2%)}}
+#stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 170 Q200 110 420 150 T860 140 T1250 120 T1600 150 V300 H0Z' fill='%23243f6e'/%3E%3Cpath d='M0 215 Q260 170 520 205 T1040 195 T1600 200 V300 H0Z' fill='%23e8f1ff'/%3E%3Cpath d='M30 173 h41 v50 h-41Z M24 173 l26 -21 l26 21Z' fill='%23142a4d'/%3E%3Cpath d='M24 173 l26 -21 l26 21' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='36' y='181' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='55' y='181' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M100 175 h39 v47 h-39Z M94 175 l25 -19 l25 19Z' fill='%23142a4d'/%3E%3Cpath d='M94 175 l25 -19 l25 19' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='106' y='183' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M170 164 h50 v58 h-50Z M164 164 l31 -25 l31 25Z' fill='%23142a4d'/%3E%3Cpath d='M164 164 l31 -25 l31 25' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='176' y='172' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='204' y='172' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M240 166 h42 v58 h-42Z M234 166 l27 -25 l27 25Z' fill='%23142a4d'/%3E%3Cpath d='M234 166 l27 -25 l27 25' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='266' y='174' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M310 186 h52 v46 h-52Z M304 186 l32 -19 l32 19Z' fill='%23142a4d'/%3E%3Cpath d='M304 186 l32 -19 l32 19' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M380 178 h41 v48 h-41Z M374 178 l26 -20 l26 20Z' fill='%23142a4d'/%3E%3Cpath d='M374 178 l26 -20 l26 20' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='386' y='186' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M450 168 h51 v59 h-51Z M444 168 l31 -25 l31 25Z' fill='%23142a4d'/%3E%3Cpath d='M444 168 l31 -25 l31 25' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='456' y='176' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='485' y='176' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1080 178 h48 v52 h-48Z M1074 178 l30 -22 l30 22Z' fill='%23142a4d'/%3E%3Cpath d='M1074 178 l30 -22 l30 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1086' y='186' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='1112' y='186' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1150 183 h42 v47 h-42Z M1144 183 l27 -19 l27 19Z' fill='%23142a4d'/%3E%3Cpath d='M1144 183 l27 -19 l27 19' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1176' y='191' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1220 171 h42 v55 h-42Z M1214 171 l27 -23 l27 23Z' fill='%23142a4d'/%3E%3Cpath d='M1214 171 l27 -23 l27 23' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1246' y='179' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1290 179 h44 v52 h-44Z M1284 179 l28 -22 l28 22Z' fill='%23142a4d'/%3E%3Cpath d='M1284 179 l28 -22 l28 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1296' y='187' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='1318' y='187' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1360 176 h41 v50 h-41Z M1354 176 l26 -21 l26 21Z' fill='%23142a4d'/%3E%3Cpath d='M1354 176 l26 -21 l26 21' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1385' y='184' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1430 179 h38 v53 h-38Z M1424 179 l25 -22 l25 22Z' fill='%23142a4d'/%3E%3Cpath d='M1424 179 l25 -22 l25 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1452' y='187' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1500 174 h48 v53 h-48Z M1494 174 l30 -22 l30 22Z' fill='%23142a4d'/%3E%3Cpath d='M1494 174 l30 -22 l30 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1506' y='182' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='1532' y='182' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1570 173 h39 v52 h-39Z M1564 173 l25 -22 l25 22Z' fill='%23142a4d'/%3E%3Cpath d='M1564 173 l25 -22 l25 22' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='1576' y='181' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Crect x='1593' y='181' width='10' height='11' rx='2' fill='%23ffd76a'/%3E%3Cpath d='M1000 210 v-60 l22 -22 l22 22 v60Z M1016 128 v-34 h12 v34Z' fill='%23142a4d'/%3E%3Cpath d='M1013 104 h18 M1022 95 v18' stroke='%23ffd76a' stroke-width='4'/%3E%3Crect x='1014' y='160' width='16' height='22' rx='8' fill='%23ffd76a'/%3E%3Cpath d='M560 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M600 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M640 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M900 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M940 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M980 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3Cpath d='M1060 214 l16 -44 l16 44Z' fill='%231d5a3a'/%3E%3C/svg%3E") center bottom/cover no-repeat}
+
 .gnd{position:absolute;left:50%;top:50%;width:128%;height:128%;border-radius:50%;transform:translate(-50%,-50%) translateZ(-2px);background:radial-gradient(circle,#fff 0 66%,#bfe9c8 72%,#4cc477 76%,#2e9d5a 90%,#1f7a43)}
 #plane2{pointer-events:none}#plane,#plane2{grid-area:1/1;position:relative;transform-style:preserve-3d;--t:50deg;--rz:0deg;--cd:1.3s;--P:800px;border-radius:50%}
 .ter{position:absolute;left:50%;top:50%;border-radius:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(calc(var(--z)*var(--P)));background:radial-gradient(circle,#fff 55%,#f3fbff 80%,var(--tc))}
@@ -141,7 +147,7 @@ body.ingame .fl{z-index:3}
 .top span{animation:glow 1.6s ease-in-out infinite alternate}@keyframes glow{to{filter:drop-shadow(0 0 14px #ffe680)}}
 .base{position:absolute;width:calc(var(--cs)*.5);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) translateZ(calc(var(--z)*var(--P) + 5px));border:3px solid #fff;box-shadow:0 0 12px #000a;transition:left .28s ease,top .28s ease,transform .28s ease}
 .base.puff{animation:puff .55s ease-out}@keyframes puff{from{box-shadow:0 0 0 0 #fffd}to{box-shadow:0 0 0 calc(var(--cs)*.45) #fff0}}
-.pawn{width:calc(var(--cs)*.9);height:calc(var(--cs)*.9)}
+.bb.occ{opacity:0!important}.pawn{transition:left .28s ease,top .28s ease,transform var(--cd) cubic-bezier(.3,.1,.2,1),opacity .4s;width:calc(var(--cs)*.9);height:calc(var(--cs)*.9)}
 .fig{font-size:calc(var(--cs)*.72);line-height:1;filter:drop-shadow(0 5px 3px #0009);transform-origin:50% 100%}
 .pawn.cur .fig{animation:wob .9s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffe680) drop-shadow(0 5px 3px #0009)}
 .pawn.cur::after{content:'▼';position:absolute;left:0;right:0;top:-38%;text-align:center;color:#ffe680;font-size:calc(var(--cs)*.32);text-shadow:0 2px 4px #000a;animation:bob .5s ease-in-out infinite alternate}
@@ -238,6 +244,19 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 
 <div class="ov" id="oMg"><div class="mod" role="dialog" aria-modal="true"><h3 style="text-align:center">🎮 Minigame-tijd!</h3><div id="mgWin"><div id="mgReel"></div></div>
 <div id="mgRes"><p id="mgD"></p><p class="small" id="mgQ"></p><div class="row" id="mgB"></div></div><div class="row" id="mgGo" style="justify-content:center"><button class="gold big" id="bMg">Draai de minigame!</button></div></div></div>
+<style>
+/* KERSTKAART (inhaalkans laatste team) */
+#oKk .mod{text-align:center;overflow:hidden}#kkS{margin:0 0 6px;font-size:18px}
+#kkDeck{position:relative;height:300px;perspective:1000px;margin:6px 0 10px}
+.kk{position:absolute;left:50%;top:40px;width:140px;height:200px;margin-left:-70px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+.kk>i{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;font-style:normal}
+.kk .b{background:radial-gradient(circle,#fff3 0 18%,#0000 19%),repeating-linear-gradient(45deg,#c8102e 0 12px,#e0283f 12px 24px);box-shadow:inset 0 0 0 6px var(--gold),inset 0 0 0 9px #fff8,0 8px 16px #0008;font-size:54px}
+.kk .f{transform:rotateY(180deg);background:linear-gradient(160deg,#fffaf0,#fde9c8);box-shadow:inset 0 0 0 6px var(--gold),0 0 30px #f4c542aa;color:#2a1a10;padding:12px;align-content:center;gap:4px}
+.kk .f span{font-size:52px;line-height:1}.kk .f b{font-size:17px}.kk .f small{font-size:13px;line-height:1.25}
+.kk.hi .b{box-shadow:inset 0 0 0 6px #fff,0 0 0 4px #ffe680,0 0 26px #ffe680}
+#kkB button{border:3px solid}
+</style>
+<div class="ov" id="oKk"><div class="mod" role="dialog" aria-modal="true"><h3 id="kkT">🎴 Kerstkaart!</h3><p id="kkS"></p><div id="kkDeck"></div><div class="row" style="justify-content:center"><button class="gold big" id="bKk">🎴 Schud en trek een kaart!</button><button class="pri big" id="bKk2" style="display:none">Doe het!</button></div></div></div>
 <div class="inter" id="inter"><div class="rays"></div><div class="ibox"><div class="logo"><span>Timo & Isa</span><b data-t="KERSTSPEL">KERSTSPEL</b></div><h2 id="iT"></h2><div id="iBody"></div><button class="pri big" id="iGo">Verder</button></div></div>
 
 <div class="ov" id="oSet"><div class="mod" role="dialog" aria-modal="true" style="width:min(100%,840px)"><h3>Categorieën & vragen</h3>
@@ -311,7 +330,7 @@ body.phone{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--
 #ph .snd{font-size:15px;opacity:.8}
 #ph .wn{width:100%;margin-top:6px;font-size:18px;min-height:52px}
 /* host-telefoon: admin weg van de tv */
-body.hostOn .hud.tr,body.hostOn #bRoll,body.hostOn #teams button,body.hostOn #bSpin,body.hostOn #cPart .row,body.hostOn #mgB,body.hostOn #mgGo,body.hostOn #iGo,body.hostOn #evt .row{display:none!important}
+body.hostOn .hud.tr,body.hostOn #bRoll,body.hostOn #teams button,body.hostOn #bSpin,body.hostOn #cPart .row,body.hostOn #mgB,body.hostOn #mgGo,body.hostOn #oKk .row,body.hostOn #iGo,body.hostOn #evt .row{display:none!important}
 #hI{background:#fff;color:#222;border-radius:18px;padding:12px 14px;text-align:left;margin-bottom:12px}#hI p{margin:4px 0;font-size:17px}#hI .ha{color:#1d7a46;font-weight:700}#hI .ht{color:#c8102e;font-weight:700}
 #hA{display:grid;gap:10px}#hA button{min-height:64px;font-size:21px;border-radius:18px;width:100%}#hA .team{background:#fff;color:#222;border:4px solid}
 #hP{display:grid;grid-template-columns:1fr auto auto auto;gap:6px 8px;align-items:center;margin-top:16px;background:#0003;border-radius:16px;padding:10px;text-align:left}#hP button{min-width:52px;min-height:48px;font-size:22px;padding:0}#hP h4{grid-column:1/-1;margin:0}
@@ -468,13 +487,17 @@ let h2=`<div class="bb top" style="--z:${H}"><span>🎄</span></div>`;
 h+=G.teams.map((t,j)=>`<div class="base" id="bs${j}" style="background:${t.c}"></div>`).join('');h2+=G.teams.map((t,j)=>`<div class="bb pawn" id="pw${j}"><div class="fig">${FG(t.fig)}</div></div>`).join('');
 plane.innerHTML=h;plane2.innerHTML=h2+dec;size();place()}
 function size(){if(!G||!GEO)return;const st=$('stage');const P=Math.floor(Math.min(st.clientWidth*.78,st.clientHeight));PLS.forEach(e=>{e.style.width=e.style.height=P+'px';e.style.setProperty('--P',P+'px');e.style.setProperty('--cs',GEO.ts*P+'px')})}
-function place(){const grp={};G.teams.forEach((t,j)=>(grp[t.pos]=grp[t.pos]||[]).push(j));
+function place(){clearTimeout(occT);occT=setTimeout(occ,300);const grp={};G.teams.forEach((t,j)=>(grp[t.pos]=grp[t.pos]||[]).push(j));
 G.teams.forEach((t,j)=>{const q=GEO.pts[t.pos],g=grp[t.pos],k=g.indexOf(j),n=g.length,o=(k-(n-1)/2)*GEO.ts*.36,pw=$('pw'+j),bs=$('bs'+j);if(!pw)return;
 const x=(q.x+o)*100+'%',y=(q.y+(n>1?(k%2?.012:-.012):0))*100+'%';pw.style.left=bs.style.left=x;pw.style.top=bs.style.top=y;pw.style.setProperty('--z',q.z);bs.style.setProperty('--z',q.z);pw.classList.toggle('cur',j===G.turn&&G.phase!=='done')})}
 function cam(fast){if(!G||!GEO||cur!=='game')return;const P=plane.offsetWidth;let t=42,rz=lastRz,sc=.95,tx=0,ty=0,tz=-GEO.H*P*.5,dy=-P*.02;
 if((!overview||focus!=null)&&G.phase!=='done'){const q=GEO.pts[focus!=null?focus:G.teams[G.turn].pos];tx=(.5-q.x)*P;ty=(.5-q.y)*P;tz=-q.z*P;t=60;sc=2.3;let w=90-q.a;w+=Math.round((rz-w)/360)*360;rz=w;dy=P*.14}
 plane2.classList.toggle('close',(!overview||focus!=null)&&G.phase!=='done');lastRz=rz;const d=typeof fast==='number'?fast:fast?.32:1.3;const tf=`translateY(${dy}px) rotateX(${t}deg) rotateZ(${rz}deg) scale3d(${sc},${sc},${sc}) translate3d(${tx}px,${ty}px,${tz}px)`;PLS.forEach(e=>{e.style.setProperty('--cd',d+'s');e.style.transition=`transform ${d}s cubic-bezier(.3,.1,.2,1)`;e.style.setProperty('--t',t+'deg');e.style.setProperty('--rz',rz+'deg');e.style.transform=tf});
-$('bCam').textContent=overview?'🎥 Inzoomen':'🎥 Overzicht'}
+$('bCam').textContent=overview?'🎥 Inzoomen':'🎥 Overzicht';clearTimeout(occT);clearTimeout(occT2);occT=setTimeout(occ,d*500);occT2=setTimeout(occ,d*1000+400)}
+/* verberg figuren/decor achter de berg: plane2 sorteert niet mee met het bord. Een hoger bordstuk op het voetpunt (op het scherm) staat altijd ervóór. */
+let occT=null,occT2=null;plane.addEventListener('transitionend',e=>{if(e.target===plane&&e.propertyName==='transform')occ()});function occ(){if(!GEO||cur!=='game')return;const zs=e=>+(e.style.getPropertyValue('--z')||0);
+plane2.querySelectorAll('.bb:not(.top)').forEach(e=>{const pj=e.id.startsWith('pw')?$('bs'+e.id.slice(2)):null,b=(pj||e).getBoundingClientRect(),x=b.left+b.width/2,y=pj?b.top+b.height/2:b.bottom-2;
+const z=zs(e)+.001,hid=document.elementsFromPoint(x,y).some(el=>{const t=plane.contains(el)&&el.closest('.sq,.ter,.rg');return t&&zs(t)>z});e.classList.toggle('occ',hid)})}
 function tour(cb){playSong(DECK,false);deckEnd=performance.now()+songLen(DECK)*1000;PLS.forEach(e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});overview=true;lastRz-=360;cam(reduced?.3:4);setTimeout(cb,reduced?300:4100)}
 
 /* ---------- dobbelsteen ---------- */
@@ -563,7 +586,7 @@ if(ok&&cfg.bonus>0)setTimeout(()=>walk(t,cfg.bonus,()=>{if(t.pos===G.N)return wi
 function nextTurn(){const n=G.teams.length;let wrapped=false;
 for(let g=0;g<n*3;g++){G.turn=(G.turn+1)%n;if(G.turn===0)wrapped=true;const t=G.teams[G.turn];if(t.skip>0){t.skip--;toast(`${t.fig} ${t.name} slaat een beurt over`);continue}break}
 G.phase='roll';const after=()=>{render();overview=true;cam(.8);setTimeout(()=>{if(G.phase!=='roll'||busy)return;overview=false;cam(1.4);render()},850)};
-if(wrapped){G.round++;saveG();render();overview=true;cam();setTimeout(()=>showInter(`Stand na ronde ${G.round-1}`,standings(),WISH,()=>{const e=G.mg??1;if(e&&(G.round-1)%e===0)mgOpen(after);else after()}),1000)}else{saveG();after()}}
+if(wrapped){G.round++;saveG();render();overview=true;cam();setTimeout(()=>showInter(`Stand na ronde ${G.round-1}`,standings(),WISH,()=>kkCheck(()=>{const e=G.mg??1;if(e&&(G.round-1)%e===0)mgOpen(after);else after()})),1000)}else{saveG();after()}}
 function win(t){G.phase='done';saveG();render();overview=true;cam();confetti();
 setTimeout(()=>showInter(`🏆 ${t.name} wint!`,standings(),JINGLE,()=>{go('start');playSong(JINGLE,true)},true,0,'Terug naar start'),1300)}
 
@@ -581,6 +604,33 @@ const MG=[['🍡','Marshmallowtoren','Drie marshmallows liggen plat. Stapel ze o
 let mgCb=null,mgI=0;const RH=72;
 function mgOpen(cb){mgCb=cb;busy=true;$('mgRes').style.display='none';$('mgGo').style.display='';$('bMg').disabled=false;
 $('mgReel').innerHTML=Array.from({length:60},(_,k)=>`<div>${MG[k%10][0]} ${MG[k%10][1]}</div>`).join('');$('mgReel').style.transform=`translateY(${RH-(50+mgI)*RH}px)`;$('oMg').classList.remove('spin');show('oMg',true);$('bMg').focus();playMg();setTimeout(()=>burst(innerWidth/2,innerHeight*.2,20,['🎮','🎉','⭐','🎄'],1),300)}
+/* ---------- kerstkaart: eens per 2 rondes, laatste team bij >=5 vakjes achterstand ---------- */
+const KK=[['🚀','Turbo-slee','Je suist 4 vakjes vooruit!'],['🎲','Dubbele dobbelsteen','Je volgende worp gooi je met 2 dobbelstenen.'],['❄️','Sneeuwbal!','Bekogel de leider: die gaat 2 vakjes terug.'],['🔄','Plaatsruil','Ruil van plek met het team direct boven je.']];
+const KKM=['E5 G5 C6 G5 A5 G5 E5 -','D5 F5 B5 F5 G5 F5 D5 -','E5 G5 C6 E6 D6 C6 A5 -','B5 G5 D6 B5 C6 - - -'],KKB=['C3','G2','A2','G2'];
+let kkCb=null,kkQ=[],kkK=-1;
+function playKk(){stopMusic();if(muted)return;const a=A();if(!a)return;const g=a.createGain();g.gain.value=.09;g.connect(a.destination);master=g;const E=.14,t=a.currentTime+.08;
+KKM.forEach((bar,i)=>{const t0=t+i*8*E;bar.split(' ').forEach((n,k)=>{if(n!=='-')tone(a,g,hz(n),t0+k*E,E*1.4)});[0,4].forEach(k=>tone(a,g,hz(KKB[i]),t0+k*E,E*3.5))});
+seqT=setTimeout(()=>{if(master===g)playKk()},(t+KKM.length*8*E-a.currentTime-.05)*1000)}
+function kkCheck(cb){if(!G||G.phase==='done'||(G.round-1)%2){cb();return}const ps=G.teams.map(t=>t.pos),mx=Math.max(...ps),mn=Math.min(...ps);
+if(mx-mn<5){cb();return}kkQ=G.teams.filter(t=>t.pos===mn);kkCb=cb;kkNext()}
+function kkNext(){const t=kkQ.shift();if(!t){$('oKk').classList.remove('show');stopMusic(.6);busy=false;const f=kkCb;kkCb=null;f&&f();return}
+busy=true;kkK=-1;const lead=Math.max(...G.teams.map(x=>x.pos));$('kkT').innerHTML=`🎴 Kerstkaart voor ${FG(t.fig)} ${esc(t.name)}!`;$('kkS').textContent=`${lead-t.pos} vakjes achter de leider: tijd voor een inhaalkans!`;
+$('kkDeck').innerHTML=KK.map((c,i)=>`<div class="kk" style="transform:translateY(${-i*3}px) rotate(${(i-1.5)*2}deg)"><i class="b">🎄</i><i class="f"></i></div>`).join('');$('kkDeck').dataset.t=G.teams.indexOf(t);
+$('bKk').style.display='';$('bKk').disabled=false;$('bKk2').style.display='none';show('oKk',true);playKk();setTimeout(()=>burst(innerWidth/2,innerHeight*.25,18,['🎴','🎄','⭐','✨'],1),300)}
+function kkDraw(){$('bKk').disabled=true;A();const C=[...$('kkDeck').children],k=Math.floor(Math.random()*KK.length),sh=reduced?1:5;let n=0;
+const riffle=()=>{if(n>=sh)return fan();C.forEach((c,i)=>{const L=(i+n)%2?1:-1;c.style.transform=`translateX(${L*95}px) translateY(-10px) rotate(${L*10}deg)`});clk(.6);
+setTimeout(()=>{C.forEach((c,i)=>{c.style.zIndex=(i*7+n*3)%C.length;c.style.transform=`translateY(${-i*3}px) rotate(${(i-1.5)*2}deg)`});clk(.8)},230);n++;setTimeout(riffle,470)};
+const fan=()=>{C.forEach((c,i)=>{c.style.zIndex=i;c.style.transform=`translateX(${(i-1.5)*120}px) translateY(${Math.abs(i-1.5)*14}px) rotate(${(i-1.5)*9}deg)`});setTimeout(()=>hop(0,90),600)};
+const pick=Math.floor(Math.random()*C.length),steps=reduced?1:C.length*2+pick+1;
+const hop=(s,d)=>{C.forEach(c=>c.classList.remove('hi'));C[s%C.length].classList.add('hi');clk(1);if(s+1<steps)setTimeout(()=>hop(s+1,d*1.13),d);else setTimeout(()=>reveal(C[s%C.length]),450)};
+const reveal=c=>{const m=KK[k];kkK=k;stopMusic(.2);c.querySelector('.f').innerHTML=`<span>${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small>`;
+C.forEach(o=>{if(o!==c)o.style.opacity=0});c.classList.remove('hi');c.style.zIndex=9;c.style.transform='translateY(-6px) scale(1.35) rotateY(180deg)';
+setTimeout(()=>{sfx(660,.15);setTimeout(()=>sfx(990,.15),140);setTimeout(()=>sfx(1320,.35),280);const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26,[m[0],'✨','⭐'],1);$('bKk').style.display='none';$('bKk2').style.display='';$('bKk2').focus()},450)};riffle()}
+function kkDo(){if(kkK<0)return;const t=G.teams[+$('kkDeck').dataset.t],k=kkK,N=G.N;kkK=-1;$('oKk').classList.remove('show');const nx=()=>{saveG();render();setTimeout(kkNext,500)};
+if(k===0){walkTo(t,Math.min(t.pos+4,N-1),nx,380);return}
+if(k===1){t.dbl=1;toast(`🎲 ${t.name} gooit straks met 2 dobbelstenen!`);nx();return}
+if(k===2){const mx=Math.max(...G.teams.map(x=>x.pos)),L=G.teams.filter(x=>x.pos===mx&&x!==t);let i=0;const go2=()=>{const l=L[i++];if(!l)return nx();toast(`❄️ Sneeuwbal op ${l.name}!`);walkTo(l,Math.max(0,l.pos-2),go2,380)};go2();return}
+const up=G.teams.filter(x=>x.pos>t.pos).sort((a,b)=>a.pos-b.pos)[0];if(up){const p=t.pos;t.pos=up.pos;up.pos=p;place();sfx(520,.2,'triangle');toast(`🔄 ${t.name} ruilt met ${up.name}!`)}nx()}
 function mgSpin(){$('bMg').disabled=true;A();stopMusic(.2);$('oMg').classList.add('spin');G.mgU=G.mgU||[];if(G.mgU.length>=10)G.mgU=[];const fr=[];for(let i=0;i<10;i++)if(!G.mgU.includes(i))fr.push(i);
 const k=fr[Math.floor(Math.random()*fr.length)];G.mgU.push(k);saveG();const y0=RH-(50+mgI)*RH,y1=RH-(10+k)*RH,T=reduced?300:4500,t0=performance.now();let lr=-1,lt=0;
 const f=now=>{const p=Math.min(1,(now-t0)/T),y=y0+(y1-y0)*(1-Math.pow(1-p,4));$('mgReel').style.transform=`translateY(${y}px)`;const row=Math.floor(y/RH);if(row!==lr){lr=row;if(now-lt>90&&!reduced){lt=now;clk()}}
@@ -620,7 +670,7 @@ $('bResume').onclick=()=>{A();if(G)enterGame(false)};
 $('bQs2').onclick=openSet;if(!EDITOR)$('bQs2').style.display='none';
 document.querySelectorAll('.mute').forEach(b=>b.onclick=()=>{A();setMute(!muted)});
 $('bKolk').onclick=kolk;$('bMg').onclick=mgSpin;
-$('mgB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(j===-2){mgOpen(mgCb);return}if(j<0)return mgDone();const t=G.teams[j];
+$('bKk').onclick=kkDraw;$('bKk2').onclick=kkDo;$('mgB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;if(j===-2){mgOpen(mgCb);return}if(j<0)return mgDone();const t=G.teams[j];
 if($('mgB').dataset.l==='1'){show('oMg',false);toast(`💦 ${t.name} gaat 3 vakjes terug`);sfx(200,.4,'sawtooth');walkTo(t,Math.max(0,t.pos-3),()=>{busy=true;mgDone()},420)}
 else{t.dbl=1;saveG();burst(innerWidth/2,innerHeight/2,28,['🏆','🎲','⭐','✨'],1);toast(`🏆 ${t.name} wint en gooit straks met 2 dobbelstenen!`);sfx(660,.15);setTimeout(()=>sfx(1320,.3),150);mgDone()}};$('tNames').oninput=renderBalls;
 $('tBack').onclick=()=>go('start');
@@ -686,6 +736,7 @@ if(G&&G.teams[G.turn])info.push({c:'ht',t:`Ronde ${G.round} · ${G.teams[G.turn]
 if(on('inter')){info.push({t:tx('iT')});if(!hid('iGo'))ad('#iGo',tx('iGo')+' ▶','pri')}
 else if(on('oTel'))ad('#bTelX','✓ Klaar met koppelen','pri');
 else if(on('oSet')){info.push({t:'De vragen-editor staat open op de laptop.'});ad('#bClose','Sluiten zonder opslaan')}
+else if(on('oKk')){info.push({t:$('kkT').innerText+' '+tx('kkS')});if(!hid('bKk2'))ad('#bKk2','✅ Doe het!','pri');else if(!$('bKk').disabled)ad('#bKk','🎴 Schud en trek!','gold')}
 else if(on('oMg')){if(!hid('mgRes')){info.push({t:$('mgD').innerText.replace(/\s+/g,' ').trim()},{c:'ha',t:tx('mgQ')});$('mgB').querySelectorAll('button').forEach(b=>{const j=+b.dataset.j;ad(`#mgB button[data-j="${j}"]`,b.textContent,j<0?'':'team')})}
 else{info.push({t:'🎮 Minigame-tijd!'});if(!$('bMg').disabled)ad('#bMg','🎰 Draai de minigame!','gold')}}
 else if(on('oWheel')){if(!hid('wPart')){info.push({t:'Het rad staat klaar.'});if(!busy)ad('#bSpin','🎡 Draai het rad (voor team)','gold')}
