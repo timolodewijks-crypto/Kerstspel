@@ -69,7 +69,7 @@ body.d3 .dieW .lift,body.d3 .dieW .dsh{visibility:hidden}
 <section class="scr on" id="scrStart"><div class="center">
 <div class="logo"><span>Timo & Isa</span><b data-t="KERSTSPEL">KERSTSPEL</b></div>
 <button class="play" id="bPlay" aria-label="Spelen">▶</button>
-<div class="row" style="justify-content:center"><button class="ghost" id="bResume">Verder spelen</button><button class="ghost" id="bHost">🎅 Host-telefoon</button><button class="ghost mute" aria-label="Geluid aan/uit">🔊</button></div>
+<div class="row" style="justify-content:center"><button class="ghost" id="bResume">Verder spelen</button><button class="ghost" id="bHost">🎅 Host-telefoon</button><button class="ghost bMed">📁 Mediamap</button><button class="ghost mute" aria-label="Geluid aan/uit">🔊</button></div>
 </div></section>
 
 <style>
@@ -212,7 +212,7 @@ body.ingame .fl{z-index:3}
 </style>
 <section class="scr" id="scrGame" style="overflow:hidden"><div id="stage"><canvas id="gl"></canvas><div id="pov"></div></div>
 <div class="hud tl"><div id="who"></div></div>
-<div class="hud tr"><button class="ghost" id="bTel">📱 Telefoons</button><button class="ghost" id="bCam">🎥 Overzicht</button><button class="ghost" id="bQs2">⚙️ Vragen</button><button class="ghost mute" aria-label="Geluid aan/uit">🔊</button><button class="ghost" id="bMenu">☰ Menu</button></div>
+<div class="hud tr"><button class="ghost" id="bTel">📱 Telefoons</button><button class="ghost" id="bCam">🎥 Overzicht</button><button class="ghost bMed">📁 Mediamap</button><button class="ghost" id="bQs2">⚙️ Vragen</button><button class="ghost mute" aria-label="Geluid aan/uit">🔊</button><button class="ghost" id="bMenu">☰ Menu</button></div>
 <div class="hud bl"><ul id="teams"></ul></div>
 <div class="hud br"><div class="dieW"><i class="dsh"></i><div class="lift"><div class="cube" id="cube"></div></div></div><button class="pri big" id="bRoll">Gooi!</button></div>
 </section>
@@ -221,6 +221,7 @@ body.ingame .fl{z-index:3}
 
 <style>
 #telQ{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0}.tq{border:4px solid;border-radius:18px;padding:10px;text-align:center;background:#fff}.tq>svg{width:100%;max-width:min(220px,42vh);height:auto;display:block;margin:auto}.tq b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px}.tq b .sv{width:34px;height:42px}.tq small{font-weight:600}.mod.wide{width:min(100%,980px)}
+.mod.vid{width:min(100%,1300px);overflow:auto}.mod.vonly #cPart>*:not(#cM):not(#cCat):not(#cWho){display:none!important}#cM video{width:100%;max-height:72vh;border-radius:14px;background:#000;display:block}#cM .spk{font-size:90px;line-height:1}#cM .spk.on{animation:spk 1s ease-in-out infinite}@keyframes spk{50%{transform:scale(1.15)}}#cM .mn{font-size:14px;opacity:.6}#cM .mb{display:none}
 #cO{text-align:left;font-size:20px;margin:6px auto;max-width:520px}#cO:empty,#cPh:empty{display:none}#cPh{background:#fff3c4;border:3px dashed #d4a017;border-radius:14px;padding:10px;margin:8px 0;font-size:22px;font-weight:600}
 body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrPhone{display:block!important;padding:64px 16px 40px;text-align:center}#scrPhone .logo b{font-size:clamp(44px,15vw,80px)}#scrPhone .logo span{font-size:28px}
 #ph{max-width:480px;margin:16px auto 0}#ph .tm{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:700;border-bottom:5px solid;padding-bottom:8px;margin-bottom:18px}#ph .tm .sv{width:48px;height:58px}#ph .big2{width:100%;font-size:34px;min-height:120px;border-radius:24px;margin:10px 0}#ph p{font-size:20px}#ph .mc{display:grid;gap:10px}#ph .mc button{font-size:20px;text-align:left;min-height:64px}#ph .mc b{display:inline-block;width:1.6em}#ph textarea{width:100%;font-size:20px;border-radius:14px;padding:10px;min-height:110px}#ph .tmr{font-size:44px;font-weight:700;color:var(--gold)}#ph .tmr.end{color:#ff6b6b}
@@ -263,7 +264,7 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 <div class="ov" id="oWheel"><div class="mod" role="dialog" aria-modal="true">
 <div id="wPart"><h3 id="wWho"></h3><div id="wheelWrap"><canvas id="wheel" aria-label="Rad met categorieën"></canvas><div id="ptr"></div></div><button class="gold big" id="bSpin">Draai het rad!</button></div>
 <div id="cPart"><span id="cCat"></span><div id="cWho" class="small" style="margin-top:6px"></div>
-<p id="cQ"></p><ol id="cO" type="A"></ol><div id="cPh"></div><div id="cA"></div><div id="cT"></div>
+<p id="cQ"></p><div id="cM"></div><ol id="cO" type="A"></ol><div id="cPh"></div><div id="cA"></div><div id="cT"></div>
 <div class="row"><button id="bAns">Toon antwoord</button><button id="bTim">Start timer</button><button id="bRe">Andere vraag</button></div>
 <div class="row"><button class="ok" id="bOk"></button><button class="no" id="bNo">✗ Niet gelukt / klaar</button></div></div>
 </div></div>
@@ -808,20 +809,45 @@ const f=now=>{const p=Math.min(1,(now-t0)/T),e=1-Math.pow(1-p,4);rot=r0+(tgt-r0)
 const sg=Math.floor((((-Math.PI/2-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg);if(sg!==last){last=sg;if(now-lt>75){lt=now;if(!reduced)$('ptr').animate([{transform:'translateX(-50%) rotate(-22deg)'},{transform:'translateX(-50%)'}],{duration:140})}}
 drawWheel();if(p<1)requestAnimationFrame(f);else{rot=tgt%(2*Math.PI);ww.classList.remove('spin');const wr=ww.getBoundingClientRect();burst(wr.left+wr.width/2,wr.top+wr.height/2,14,['⭐','✨'],1);setTimeout(()=>{busy=false;G.phase='card';G.card={ci:idx,raw:pick(idx)};saveG();render();sfx(660,.2);setTimeout(()=>sfx(990,.3),120);showCard()},600)}};
 requestAnimationFrame(f)}
-function pick(ci){const c=cfg.cats[ci],L=c?c.items.length:0;if(!L)return'Nog geen vragen in deze categorie. Voeg ze toe bij "Vragen".';
+function pick(ci){if(medTest){medTest=false;return TESTQ}const c=cfg.cats[ci],L=c?c.items.length:0;if(!L)return'Nog geen vragen in deze categorie. Voeg ze toe bij "Vragen".';
 G.used=G.used||{};let u=G.used[ci]||[];if(u.length>=L)u=[];const free=[];for(let i=0;i<L;i++)if(!u.includes(i))free.push(i);
 const i=free[Math.floor(Math.random()*free.length)];u.push(i);G.used[ci]=u;return c.items[i]}
-function cardParts(){const p=String(G.card.raw).split('|');return{q:p[0].trim(),a:(p[1]||'').trim(),O:(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).slice(0,4)}}
-function showCard(){const ci=Math.min(G.card.ci,cfg.cats.length-1),c=cfg.cats[ci],{q,a,O}=cardParts();if(G.card.kr!==G.card.raw){G.card.kr=G.card.raw;G.card.kind=G.card.ans=G.card.dl=null;if(telOn(G.turn)&&(a||O.length)){G.card.kind=O.length?'mc':'open';G.card.dl=Date.now()+TEL_T[G.card.kind]*1000}saveG()}
+function cardParts(){const p=String(G.card.raw).split('|');let f='';if(p.length>1&&MEDX.test(p[p.length-1].trim()))f=p.pop().trim();return{q:p[0].trim(),a:(p[1]||'').trim(),O:(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).slice(0,4),f}}
+/* ---------- media bij vragen: lokale map, alleen op laptop ---------- */
+const MEDX=/\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|aac)$/i,MED={},MURL={},TESTQ='TEST: Zie je de video goed en hoor je het geluid? | A | Ja, perfect; Alleen beeld; Alleen geluid; Niks | test.mp4';let MP=false,medTest=false,mEl=null,mF='',medH=null,medOk=false;
+const medIn=document.createElement('input');medIn.type='file';medIn.multiple=true;medIn.webkitdirectory=true;medIn.style.display='none';document.body.appendChild(medIn);
+function medSet(L,nm){for(const k in MED)delete MED[k];for(const k in MURL){URL.revokeObjectURL(MURL[k]);delete MURL[k]}L.forEach(x=>{if(MEDX.test(x.name))MED[x.name.toLowerCase()]=x});medOk=true;const n=Object.keys(MED).length;medTest=!!MED['test.mp4'];
+toast(n?`📁 ${nm?nm+': ':''}${n} mediabestand${n>1?'en':''} geladen${medTest?' (test.mp4: testvraag komt bij de volgende rad-draai)':''}`:'📁 Geen video/audio gevonden in die map');if(G&&G.card&&$('oWheel').classList.contains('show')&&!mEl)showCard()}
+medIn.onchange=()=>{medSet([...medIn.files]);medIn.value=''};
+const IDB=(w,v)=>new Promise(r=>{try{const q=indexedDB.open('kerst-med',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>r(null);q.onsuccess=()=>{const o=q.result.transaction('h',w?'readwrite':'readonly').objectStore('h'),x=w?o.put(v,'dir'):o.get('dir');x.onsuccess=()=>r(x.result);x.onerror=()=>r(null)}}catch(e){r(null)}});
+async function medWalk(h,L){for await(const e of h.values()){if(e.kind==='file'){if(MEDX.test(e.name))L.push(await e.getFile())}else await medWalk(e,L)}return L}
+async function medLoad(h){try{medSet(await medWalk(h,[]),h.name)}catch(e){toast('📁 Map kon niet gelezen worden, kies hem opnieuw')}}
+async function medPick(){if(!window.showDirectoryPicker)return medIn.click();try{
+if(medH&&!medOk){if(await medH.requestPermission({mode:'read'})==='granted')return medLoad(medH)}
+const h=await showDirectoryPicker({id:'kerstmedia',mode:'read',startIn:medH||'desktop'});medH=h;IDB(1,h);medLoad(h)}catch(e){}}
+document.querySelectorAll('.bMed').forEach(b=>b.onclick=medPick);
+addEventListener('keydown',e=>{if(!mEl||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.key.toLowerCase()!=='p')return;const b=$('bMedGo')||$('bMedRe');if(b)b.click()});
+IDB(0).then(async h=>{if(!h)return;medH=h;try{if(await h.queryPermission({mode:'read'})==='granted')medLoad(h)}catch(e){}});
+function medStop(){MP=false;if(mEl){try{mEl.pause()}catch(e){}mEl.onended=null}mEl=null;mF='';$('cM').innerHTML='';const md=$('cM').parentElement.parentElement;md.classList.remove('vid','vonly')}
+function medBtns(st){const cm=$('cM'),b=cm.querySelector('.mb');b.innerHTML=st?`<button id="bMedRe">🔁 Clip nog een keer</button>`:`<button class="pri" id="bMedGo">▶️ Speel ${mEl.tagName==='VIDEO'?'video':'geluid'} af</button>`;(st?$('bMedRe'):$('bMedGo')).onclick=medPlay;setTimeout(telSync,30)}
+function medDone(){if(!mEl||!G||!G.card)return;const v=mEl.tagName==='VIDEO',md=$('cM').parentElement.parentElement;md.classList.remove('vid','vonly');if(v)mEl.style.display='none';const sp=$('cM').querySelector('.spk');if(sp)sp.classList.remove('on');medBtns(1);
+if(!MP)return;MP=false;if(G.card.kind){G.card.dl=Date.now()+TEL_T[G.card.kind]*1000;saveG()}if(cfg.cats[G.card.ci].t)startTimer();telSync()}
+function medPlay(){if(!mEl)return;stopTimer();const v=mEl.tagName==='VIDEO',md=$('cM').parentElement.parentElement;if(v){md.classList.add('vid','vonly');mEl.style.display=''}const sp=$('cM').querySelector('.spk');if(sp)sp.classList.add('on');
+$('cM').querySelector('.mb').innerHTML='';mEl.currentTime=0;mEl.play().then(()=>telSync()).catch(()=>{toast('Afspelen lukte niet');medDone()})}
+function medShow(f){medStop();if(!f)return;const x=MED[f.toLowerCase()];if(!x){$('cM').innerHTML=`<div class="mn">(clip ${esc(f)} niet geladen: kies 📁 Mediamap)</div>`;return}
+const u=MURL[f.toLowerCase()]||(MURL[f.toLowerCase()]=URL.createObjectURL(x)),v=/^video|\.(mp4|webm|mov|m4v)$/i.test(x.type||x.name),cm=$('cM');stopMusic(.3);mF=f;
+cm.innerHTML=(v?`<video playsinline preload="auto"></video>`:`<div class="spk">🔊</div><audio preload="auto"></audio>`)+`<div class="row mb" style="justify-content:center"></div>`;if(v)cm.parentElement.parentElement.classList.add('vid','vonly');
+mEl=cm.querySelector(v?'video':'audio');mEl.src=u+'#t=0.1';mEl.onended=medDone;MP=true;if(G.card.kind)G.card.dl=Date.now()+864e5;medBtns(0)}
+function showCard(){const ci=Math.min(G.card.ci,cfg.cats.length-1),c=cfg.cats[ci],{q,a,O,f}=cardParts();if(G.card.kr!==G.card.raw){G.card.kr=G.card.raw;G.card.kind=G.card.ans=G.card.dl=null;if(telOn(G.turn)&&(a||O.length)){G.card.kind=O.length?'mc':'open';G.card.dl=Date.now()+TEL_T[G.card.kind]*1000}saveG()}
 G.card.ci=ci;stopTimer();$('wPart').style.display='none';const cp=$('cPart');cp.style.display='';cp.style.animation='none';const md=cp.parentElement;md.classList.remove('flip');void md.offsetWidth;if(!reduced)md.classList.add('flip');
 $('cCat').textContent=`${c.e} ${c.n}`;$('cCat').style.background=c.c;$('cWho').textContent=`Voor: ${G.teams[G.turn].name}`;
 $('cQ').textContent=q;$('cO').innerHTML=O.map(o=>`<li>${esc(o)}</li>`).join('');$('cA').textContent=fmtAns(a,O);$('cPh').textContent='';$('cA').style.display='none';$('bAns').style.display=a?'':'none';
 $('cT').textContent=c.t?`${c.t}s`:'';$('bTim').style.display=c.t?'':'none';
-$('bOk').textContent=cfg.bonus>0?`✓ Gelukt (+${cfg.bonus} vakjes)`:'✓ Gelukt';show('oWheel',true);$('bOk').focus();telSync()}
+$('bOk').textContent=cfg.bonus>0?`✓ Gelukt (+${cfg.bonus} vakjes)`:'✓ Gelukt';show('oWheel',true);$('bOk').focus();medShow(f);telSync()}
 function stopTimer(){clearInterval(tid);tid=null;$('cT').classList.remove('end')}
 function startTimer(){stopTimer();A();let s=cfg.cats[G.card.ci].t;$('cT').textContent=`${s}s`;
 tid=setInterval(()=>{s--;$('cT').textContent=`${s}s`;if(s>0&&s<=5)sfx(900,.06);if(s<=0){stopTimer();$('cT').textContent='Tijd!';$('cT').classList.add('end');[0,300,600].forEach(d=>setTimeout(()=>sfx(740,.28,'square'),d))}},1000)}
-function result(ok){stopTimer();show('oWheel',false);const t=G.teams[G.turn];telRes(G.turn,ok);G.card=null;G.phase='busy';
+function result(ok){stopTimer();medStop();show('oWheel',false);const t=G.teams[G.turn];telRes(G.turn,ok);G.card=null;G.phase='busy';
 if(ok){burst(innerWidth/2,innerHeight/2,28,['🎉','⭐','✨','🎄','❄️'],1);toast(`🎉 Gelukt!${cfg.bonus?` ${cfg.bonus} vakjes vooruit`:''}`);sfx(660,.15);setTimeout(()=>sfx(880,.15),120);setTimeout(()=>sfx(1320,.3),240)}else{toast('Helaas! Volgende team.');sfx(200,.4,'sawtooth')}
 if(ok&&cfg.bonus>0)setTimeout(()=>walk(t,cfg.bonus,()=>{if(t.pos===G.N)return win(t);setTimeout(nextTurn,500)}),600);else setTimeout(nextTurn,1000)}
 function nextTurn(){const n=G.teams.length;let wrapped=false;
@@ -925,7 +951,7 @@ $('bAns').onclick=()=>{$('cA').style.display='block';sfx(880,.15)};$('bTim').onc
 $('bRe').onclick=()=>{G.card.raw=pick(G.card.ci);saveG();showCard()};
 $('bOk').onclick=()=>result(true);$('bNo').onclick=()=>result(false);
 $('teams').onclick=e=>{const b=e.target.closest('button');if(!b||!G||busy||G.phase==='done')return;const t=G.teams[+b.dataset.i];t.pos=Math.max(0,Math.min(G.N,t.pos+ +b.dataset.d));
-saveG();if(t.pos===G.N){show('oWheel',false);return win(t)}render();cam(true)};
+saveG();if(t.pos===G.N){medStop();show('oWheel',false);return win(t)}render();cam(true)};
 $('bClose').onclick=()=>show('oSet',false);
 $('bAdd').onclick=()=>{readEd();draft.cats.push({e:'⭐',n:'Nieuwe categorie',c:'#16a085',t:0,items:[]});renderEd();msg('')};
 $('eCats').onclick=e=>{const b=e.target.closest('.fd');if(!b)return;readEd();if(draft.cats.length<=2)return msg('Je hebt minstens 2 categorieën nodig.');draft.cats.splice(+b.dataset.i,1);renderEd();msg('')};
@@ -967,12 +993,12 @@ else if(d.t==='spin'&&G.phase==='spin'&&!busy&&!blocked){if(!$('oWheel').classLi
 else if(d.t==='ans'&&G.phase==='card'&&G.card&&G.card.kind&&G.card.ans==null){G.card.ans=String(d.v).slice(0,200)||'(leeg)';saveG();sfx(880,.15);telSync()}}
 function telState(j){if(cur==='chars'&&TS.teams[j]){const el=document.querySelectorAll('#cCards .tn')[j];return{m:'draw',n:el?el.value:TS.tn[j]||'',c:COLORS[j]}}if(!G||!G.teams[j])return{m:'pre'};const t=G.teams[j],b={m:'wait',n:t.name,f:t.fig,c:t.c,o:G.teams[G.turn].name};
 if(G.phase==='done')b.m='done';else if(j===G.turn){b.m='tv';if(G.phase==='roll'&&!busy)b.m='roll';else if(G.phase==='spin'&&!busy)b.m='spin';
-else if(G.phase==='card'&&G.card&&G.card.kind&&G.card.kr===G.card.raw){const k=cardParts();b.q=k.q;b.O=k.O;b.m=G.card.ans!=null?'sent':G.card.kind;b.a=G.card.ans!=null?fmtAns(G.card.ans,k.O):'';b.s=Math.max(0,Math.ceil((G.card.dl-Date.now())/1000))}}
+else if(G.phase==='card'&&!MP&&G.card&&G.card.kind&&G.card.kr===G.card.raw){const k=cardParts();b.q=k.q;b.O=k.O;b.m=G.card.ans!=null?'sent':G.card.kind;b.a=G.card.ans!=null?fmtAns(G.card.ans,k.O):'';b.s=Math.max(0,Math.ceil((G.card.dl-Date.now())/1000))}}
 return b}
 function telSync(){for(const j in conns){const c=conns[j];if(!c.open)continue;const s=JSON.stringify(j==='h'?hostState():telState(+j));if(s!==lastSent[j]){lastSent[j]=s;try{c.send({t:'st',s:JSON.parse(s)})}catch(e){}}}
 if(G&&G.phase==='card'&&G.card&&G.card.kind&&G.card.kr===G.card.raw&&$('oWheel').classList.contains('show')){const left=Math.ceil((G.card.dl-Date.now())/1000),nm=G.teams[G.turn].name;
 if(G.card.ans==null&&left<-2){G.card.ans='(geen antwoord)';saveG()}
-$('cPh').textContent=G.card.ans!=null?`📱 Antwoord ${nm}: ${fmtAns(G.card.ans,cardParts().O)}`:`📱 ${nm} denkt na… ${Math.max(0,left)}s`}}
+$('cPh').textContent=MP?'🎬 Eerst de clip…':G.card.ans!=null?`📱 Antwoord ${nm}: ${fmtAns(G.card.ans,cardParts().O)}`:`📱 ${nm} denkt na… ${Math.max(0,left)}s`}}
 function hostState(){const acts=[],info=[],tp=[],ad=(k,l,c)=>acts.push({k,l,c:c||''}),on=id=>$(id).classList.contains('show'),hid=id=>$(id).style.display==='none',tx=id=>$(id).textContent.trim();
 if(G&&G.teams[G.turn])info.push({c:'ht',t:`Ronde ${G.round} · ${G.teams[G.turn].name}`});
 if(on('inter')){info.push({t:tx('iT')});if(!hid('iGo'))ad('#iGo',tx('iGo')+' ▶','pri')}
@@ -983,7 +1009,7 @@ else if(on('oMg')){if(!hid('mgRes')){info.push({t:$('mgD').innerText.replace(/\s
 else{info.push({t:'🎮 Minigame-tijd!'});if(!$('bMg').disabled)ad('#bMg','🎰 Draai de minigame!','gold')}}
 else if(on('oWheel')){if(!hid('wPart')){info.push({t:'Het rad staat klaar.'});if(!busy)ad('#bSpin','🎡 Draai het rad (voor team)','gold')}
 else{const k=cardParts();info.push({t:tx('cCat')},{t:k.q});k.O.forEach((o,i)=>info.push({t:'ABCD'[i]+': '+o}));if(k.a)info.push({c:'ha',t:'Antwoord: '+fmtAns(k.a,k.O)});if(tx('cPh'))info.push({c:'ht',t:tx('cPh')});if(tx('cT'))info.push({t:'⏱️ '+tx('cT')});
-ad('#bOk',tx('bOk'),'ok');ad('#bNo',tx('bNo'),'no');if(!hid('bAns'))ad('#bAns','👁️ Toon antwoord op tv');if(!hid('bTim'))ad('#bTim','⏱️ Start timer');ad('#bRe','🔄 Andere vraag')}}
+if($('bMedGo'))ad('#bMedGo',tx('bMedGo'),'gold');if($('bMedRe'))ad('#bMedRe','🔁 Clip nog een keer');if(!$('cM').closest('.mod').classList.contains('vonly')){ad('#bOk',tx('bOk'),'ok');ad('#bNo',tx('bNo'),'no');if(!hid('bAns'))ad('#bAns','👁️ Toon antwoord op tv');if(!hid('bTim'))ad('#bTim','⏱️ Start timer')}ad('#bRe','🔄 Andere vraag')}}
 else if(cur==='game'&&G){if($('evt').classList.contains('on')){info.push({t:tx('evT')+': '+tx('evX')});ad('#evGo','Verder ▶','pri');if(!hid('evK'))ad('#evK','Uitleg overslaan')}
 if(!$('bRoll').disabled)ad('#bRoll',G.phase==='spin'?'🎡 Rad openen (voor team)':'🎲 Gooi (voor team)','pri');ad('#bCam',overview?'🎥 Inzoomen':'🎥 Overzicht');ad('#bTel','📱 Telefoon-codes op tv');if(EDITOR)ad('#bQs2','⚙️ Vragen-editor (laptop)');ad('#bMenu','☰ Naar menu');
 if(!busy&&G.phase!=='done')G.teams.forEach((t,j)=>tp.push({n:t.name,p:t.pos,c:t.c,k:[-1,1].map(d=>`#teams button[data-i="${j}"][data-d="${d}"]`)}))}
