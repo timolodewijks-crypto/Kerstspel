@@ -266,7 +266,7 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 <div id="wPart"><h3 id="wWho"></h3><div id="wheelWrap"><canvas id="wheel" aria-label="Rad met categorieën"></canvas><div id="ptr"></div></div><button class="gold big" id="bSpin">Draai het rad!</button></div>
 <div id="cPart"><span id="cCat"></span><div id="cWho" class="small" style="margin-top:6px"></div>
 <p id="cQ"></p><div id="cM"></div><ol id="cO" type="A"></ol><div id="cPh"></div><div id="cA"></div><div id="cT"></div>
-<div class="row"><button id="bAns">Toon antwoord</button><button id="bTim">Start timer</button><button id="bRe">Andere vraag</button></div>
+<div class="row"><button id="bAns">Toon antwoord</button><button class="gold" id="bAud" style="display:none">🔊 Speel audio</button><button id="bTim">Start timer</button><button id="bRe">Andere vraag</button></div>
 <div class="row"><button class="ok" id="bOk"></button><button class="no" id="bNo">✗ Niet gelukt / klaar</button></div></div>
 </div></div>
 
@@ -386,6 +386,11 @@ body.hostOn .hud.tr,body.hostOn #bRoll,body.hostOn #teams button,body.hostOn #bS
 #bwA{position:absolute;left:18px;top:18px;z-index:2;max-width:26vw;padding:10px 18px;border-radius:18px;background:#04160bd9;border:3px solid var(--gold);font-size:clamp(20px,2.4vw,36px);font-weight:700;color:var(--gold);line-height:1.15;overflow-wrap:anywhere}#bwA:empty{display:none}#bwM{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}#bwM .spk{font-size:140px}#bwM audio{display:none}
 #bew .bwb{position:absolute;right:18px;bottom:18px;z-index:2;max-width:28vw;display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap}#bwN{background:#04160bd9;border-radius:99px;padding:4px 12px}#bwN:empty{display:none}#bwN{font-size:20px}#cM img{display:block;max-width:100%;max-height:46vh;margin:auto;border-radius:14px}.qr .qn{flex:none;width:118px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
 body.hostOn #bew .bwb button{display:none}
+/* vraag met foto: foto links, vraag rechts, nooit scrollen (cardFit maakt tekst zo nodig kleiner) */
+#cQ{font-size:calc(clamp(24px,3.2vw,38px)*var(--z,1))}#cO{font-size:calc(20px*var(--z,1))}#cPh,#cA{font-size:calc(22px*var(--z,1))}
+@media(min-width:700px){#oWheel .mod.foto{width:fit-content;max-width:min(96vw,1500px)}.mod.foto #cPart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr repeat(9,auto) 1fr;column-gap:30px}
+.mod.foto #cPart>*{grid-column:2}.mod.foto #cPart>#cCat{grid-row:2;justify-self:start}.mod.foto #cPart>#cWho{grid-row:3}.mod.foto #cPart>#cQ{grid-row:4}.mod.foto #cPart>#cO{grid-row:5}.mod.foto #cPart>#cPh{grid-row:6}.mod.foto #cPart>#cA{grid-row:7}.mod.foto #cPart>#cT{grid-row:8}.mod.foto #cPart>.row{grid-row:9}.mod.foto #cPart>.row:last-child{grid-row:10}.mod.foto #cPart>#cM{grid-column:1;grid-row:1/-1;align-self:center}.mod.foto #cM img{max-width:46vw;max-height:calc(94vh - 64px)}
+.mod.foto #cO{margin:6px 0;max-width:none;font-size:calc(clamp(20px,2.2vw,32px)*var(--z,1))}}
 /* uitslag minigame */
 .inter.uit{overflow:clip}.inter.uit .logo{display:none}.inter.uit .ibox{width:min(100%,1150px)}.inter.uit h2{font-size:clamp(34px,5vw,68px);margin:0}.psub{margin:0;font-size:clamp(18px,2.2vw,28px)}
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px);width:min(94vw,1080px);height:min(62vh,600px)}
@@ -892,21 +897,29 @@ const h=await showDirectoryPicker({id:'kerstmedia',mode:'read',startIn:medH||'de
 document.querySelectorAll('.bMed').forEach(b=>b.onclick=medPick);
 addEventListener('keydown',e=>{if(!mEl||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.key.toLowerCase()!=='p')return;const b=$('bMedGo')||$('bMedRe');if(b)b.click()});
 IDB(0).then(async h=>{if(!h)return;medH=h;try{if(await h.queryPermission({mode:'read'})==='granted')medLoad(h)}catch(e){}});
-function medStop(){MP=false;bewDicht();if(mEl){try{mEl.pause()}catch(e){}mEl.onended=null}mEl=null;mF='';$('cM').innerHTML='';const md=$('cM').parentElement.parentElement;md.classList.remove('vid','vonly')}
+function cardFit(){const cp=$('cPart'),md=cp.parentElement;if(!cp.offsetParent||md.classList.contains('vonly'))return;for(let z=1;z>.5;z-=.05){cp.style.setProperty('--z',z.toFixed(2));if(md.scrollHeight<=md.clientHeight+1)break}}
+if(window.ResizeObserver)new ResizeObserver(cardFit).observe($('cPart'));addEventListener('resize',cardFit);
+function medStop(){MP=false;bewDicht();audStop();$('bAud').style.display='none';if(mEl){try{mEl.pause()}catch(e){}mEl.onended=null}mEl=null;mF='';$('cM').innerHTML='';const md=$('cM').parentElement.parentElement;md.classList.remove('vid','vonly','foto')}
 function medBtns(st){const cm=$('cM'),b=cm.querySelector('.mb');b.innerHTML=st?`<button id="bMedRe">🔁 Clip nog een keer</button>`:`<button class="pri" id="bMedGo">▶️ Speel ${mEl.tagName==='VIDEO'?'video':'geluid'} af</button>`;(st?$('bMedRe'):$('bMedGo')).onclick=medPlay;setTimeout(telSync,30)}
 function medDone(){if(!mEl||!G||!G.card)return;const v=mEl.tagName==='VIDEO',md=$('cM').parentElement.parentElement;md.classList.remove('vid','vonly');if(v)mEl.style.display='none';const sp=$('cM').querySelector('.spk');if(sp)sp.classList.remove('on');medBtns(1);
 if(!MP)return;MP=false;telSync()}
-function medPlay(){if(!mEl)return;stopTimer();const v=mEl.tagName==='VIDEO',md=$('cM').parentElement.parentElement;if(v){md.classList.add('vid','vonly');mEl.style.display=''}const sp=$('cM').querySelector('.spk');if(sp)sp.classList.add('on');
+function medPlay(){if(!mEl)return;audStop();stopTimer();const v=mEl.tagName==='VIDEO',md=$('cM').parentElement.parentElement;if(v){md.classList.add('vid','vonly');mEl.style.display=''}const sp=$('cM').querySelector('.spk');if(sp)sp.classList.add('on');
 $('cM').querySelector('.mb').innerHTML='';mEl.currentTime=0;mEl.play().then(()=>telSync()).catch(()=>{toast('Afspelen lukte niet');medDone()})}
 function medShow(f){medStop();if(!f)return;const st=n=>n.toLowerCase().replace(/\.[^.]+$/,''),k0=f.toLowerCase(),mk=MED[k0]?k0:Object.keys(MED).find(n=>st(n)===st(f)),x=mk&&MED[mk];if(!x){if(/\.(mp3|wav|ogg|m4a|aac)$/i.test(f))return;$('cM').innerHTML=`<div class="mn">(clip ${esc(f)} niet geladen: kies 📁 Mediamap)</div>`;return}
-if(IMGX.test(mk)){$('cM').innerHTML=`<img src="${mUrl(mk)}" alt="">`;return}
+if(IMGX.test(mk)){$('cM').innerHTML=`<img src="${mUrl(mk)}" alt="">`;$('cM').parentElement.parentElement.classList.add('foto');return}
 const u=mUrl(mk),v=/^video|\.(mp4|webm|mov|m4v)$/i.test(x.type||x.name),cm=$('cM');stopMusic(.3);mF=f;
 cm.innerHTML=(v?`<video playsinline preload="auto"></video>`:`<div class="spk">🔊</div><audio preload="auto"></audio>`)+`<div class="row mb" style="justify-content:center"></div>`;if(v)cm.parentElement.parentElement.classList.add('vid','vonly');
 mEl=cm.querySelector(v?'video':'audio');if(v)fit(mEl);mEl.src=u+'#t=0.1';mEl.onended=medDone;mEl.onerror=()=>{toast(`⚠️ ${f} kan niet afspelen: maak er een gewone mp4 (H.264) of mp3 van.`);medDone()};MP=true;medBtns(0)}
 /* ---------- bewijs bij het antwoord: laag boven de vraagkaart ---------- */
 let bwL=[],bwI=0;const bwM=()=>$('bwM').querySelector('video,audio'),bwOn=()=>$('bew').classList.contains('show');
 function bewDicht(){const m=bwM();if(m){m.onended=m.onerror=null;try{m.pause()}catch(e){}}$('bwM').innerHTML='';$('bew').classList.remove('show')}
-function bewOpen(){if(!G||!G.card)return;bwL=mCard().b;if(!bwL.length)return;if(mEl)try{mEl.pause()}catch(e){}stopMusic(.3);bwI=0;$('bwA').textContent=$('cA').textContent;$('bew').classList.add('show');bewToon()}
+/* audio-bewijs: geen eigen scherm, alleen een knop bij het antwoord (meerdere bestanden spelen na elkaar) */
+const AUDX=/\.(mp3|wav|ogg|m4a|aac)$/i;let aEl=null;
+function audStop(){if(aEl){aEl.onended=aEl.onerror=null;try{aEl.pause()}catch(e){}aEl=null}$('bAud').textContent='🔊 Speel audio'}
+function audSpeel(){if(aEl){audStop();return telSync()}if(!G||!G.card)return;const L=mCard().b.filter(k=>AUDX.test(k));if(!L.length)return;if(mEl)try{mEl.pause()}catch(e){}stopMusic(.3);
+const go=i=>{if(i>=L.length){audStop();return telSync()}const a=aEl=new Audio(mUrl(L[i])),mis=()=>{if(aEl!==a)return;toast(`⚠️ ${L[i]} kan niet afspelen: maak er een gewone mp3 van.`);audStop();telSync()};a.onended=()=>go(i+1);a.onerror=mis;a.play().catch(mis)};go(0);$('bAud').textContent='⏹️ Stop audio';telSync()}
+$('bAud').onclick=audSpeel;
+function bewOpen(){if(!G||!G.card)return;const B=mCard().b;bwL=B.filter(k=>!AUDX.test(k));$('bAud').style.display=B.length>bwL.length?'':'none';if(!bwL.length)return;audStop();if(mEl)try{mEl.pause()}catch(e){}stopMusic(.3);bwI=0;$('bwA').textContent=$('cA').textContent;$('bew').classList.add('show');bewToon()}
 function bewToon(){const k=bwL[bwI],u=mUrl(k),img=IMGX.test(k),au=/\.(mp3|wav|ogg|m4a|aac)$/i.test(k),o=bwM();if(o){o.onerror=null;try{o.pause()}catch(e){}}
 $('bwM').innerHTML=img?`<img src="${u}" alt="">`:au?`<div class="spk">🔊</div><audio preload="auto" src="${u}"></audio>`:`<video playsinline preload="auto" src="${u}#t=0.1"></video>`;const m=bwM(),vi=$('bwM').querySelector('img,video');if(vi)fit(vi);
 $('bwP').style.display=img?'none':'';$('bwP').textContent='▶️ Speel af';$('bwT').textContent=bwI?'◀ Vorige':'◀ Terug';$('bwV').textContent=bwI<bwL.length-1?'Volgende ▶':'Verder ▶';$('bwN').textContent=bwL.length>1?`${bwI+1} van ${bwL.length}`:'';
@@ -926,7 +939,7 @@ $('tstGo').onclick=()=>{tstFill();const[ci,i]=$('tstSel').value.split(',').map(N
 function showCard(){const ci=Math.min(G.card.ci,cfg.cats.length-1),c=cfg.cats[ci],K=cardParts(),{q,a,O,f,ty}=K;if(G.card.kr!==G.card.raw||(ty==='sleep'&&!G.card.sh)){G.card.kr=G.card.raw;G.card.ans=G.card.dl=null;G.card.kind=ty==='opd'?null:ty;G.card.sh=ty==='sleep'?shuf(O.map((_,i)=>i)):null;saveG()}
 G.card.ci=ci;stopTimer();$('wPart').style.display='none';const cp=$('cPart');cp.style.display='';cp.style.animation='none';const md=cp.parentElement;md.classList.remove('flip');void md.offsetWidth;if(!reduced)md.classList.add('flip');
 $('cCat').textContent=`${c.e} ${c.n}`;$('cCat').style.background=c.c;$('cWho').textContent=`${TST?'🧪 TEST · ':''}Voor: ${G.teams[G.turn].name}${ty==='sleep'?' · Zet in de goede volgorde':''}`;
-$('cQ').textContent=q;$('cO').innerHTML=shown(K).map(o=>`<li>${esc(o)}</li>`).join('');$('cA').textContent=fmtAns(a,O);$('cPh').textContent='';$('cA').style.display='none';const mc=mCard();$('bAns').style.display=a||mc.b.length?'':'none';$('bAns').textContent=mc.b.length?'Toon antwoord + bewijs 🎬':'Toon antwoord';
+$('cQ').textContent=q;$('cO').innerHTML=shown(K).map(o=>`<li>${esc(o)}</li>`).join('');$('cA').textContent=fmtAns(a,O);$('cPh').textContent='';$('cA').style.display='none';const mc=mCard();$('bAns').style.display=a||mc.b.length?'':'none';$('bAns').textContent=mc.b.some(k=>!AUDX.test(k))?'Toon antwoord + bewijs 🎬':'Toon antwoord';
 $('cT').textContent='';$('bTim').style.display='none';
 $('bOk').textContent=cfg.bonus>0?`✓ Gelukt (+${cfg.bonus} vakjes)`:'✓ Gelukt';if(TST){$('bOk').textContent='✓ Klaar met testen';$('bNo').style.display=$('bRe').style.display='none'}show('oWheel',true);$('bOk').focus();medShow(mc.q||f);telSync()}
 function stopTimer(){clearInterval(tid);tid=null;$('cT').classList.remove('end')}
@@ -1052,7 +1065,7 @@ $('bCam').onclick=()=>{overview=!overview;cam()};
 $('bExact').onclick=()=>{if(!G)return;G.exact=G.exact===false;saveG();toast(G.exact?'🎯 Precies eindigen staat AAN':'🎯 Precies eindigen staat UIT: wie de finish haalt, wint');telSync()};$('evGo').onclick=evClose;
 $('bMenu').onclick=()=>{if(busy)return;go('start');ensureMusic()};
 $('iGo').onclick=closeInter;
-$('bAns').onclick=()=>{$('cA').style.display='block';sfx(880,.15);bewOpen()};
+$('bAns').onclick=()=>{$('cA').style.display='block';sfx(880,.15);bewOpen();telSync()};
 $('bRe').onclick=()=>{G.card.raw=pick(G.card.ci);saveG();showCard()};
 $('bOk').onclick=()=>result(true);$('bNo').onclick=()=>result(false);
 $('teams').onclick=e=>{const b=e.target.closest('button');if(!b||!G||busy||G.phase==='done')return;const t=G.teams[+b.dataset.i];t.pos=Math.max(0,Math.min(G.N,t.pos+ +b.dataset.d));
@@ -1120,7 +1133,7 @@ else{info.push({t:'🎮 Minigame-tijd!'});if(!$('bMg').disabled)ad('#bMg','🎰 
 else if(on('bew')){info.push({t:'🎬 Bewijs op tv '+tx('bwN')},{c:'ha',t:tx('bwA')});if(!hid('bwP'))ad('#bwP',tx('bwP'),'gold');ad('#bwT',tx('bwT'));ad('#bwV',tx('bwV'),'pri')}
 else if(on('oWheel')){if(!hid('wPart')){info.push({t:'Het rad staat klaar.'});if(!busy)ad('#bSpin','🎡 Draai het rad (voor team)','gold')}
 else{const k=cardParts();info.push({t:tx('cCat')},{t:k.q});k.O.forEach((o,i)=>info.push({t:'ABCD'[i]+': '+o}));if(k.a)info.push({c:'ha',t:'Antwoord: '+fmtAns(k.a,k.O)});if(tx('cPh'))info.push({c:'ht',t:tx('cPh')});if(tx('cT'))info.push({t:'⏱️ '+tx('cT')});
-if($('bMedGo'))ad('#bMedGo',tx('bMedGo'),'gold');if($('bMedRe'))ad('#bMedRe','🔁 Clip nog een keer');if(!$('cM').closest('.mod').classList.contains('vonly')){ad('#bOk',tx('bOk'),'ok');if(!hid('bNo'))ad('#bNo',tx('bNo'),'no');if(!hid('bAns'))ad('#bAns','👁️ '+tx('bAns')+' op tv');if(!hid('bTim'))ad('#bTim','⏱️ Start timer')}if(!hid('bRe'))ad('#bRe','🔄 Andere vraag')}}
+if($('bMedGo'))ad('#bMedGo',tx('bMedGo'),'gold');if($('bMedRe'))ad('#bMedRe','🔁 Clip nog een keer');if(!$('cM').closest('.mod').classList.contains('vonly')){ad('#bOk',tx('bOk'),'ok');if(!hid('bNo'))ad('#bNo',tx('bNo'),'no');if(!hid('bAns'))ad('#bAns','👁️ '+tx('bAns')+' op tv');if(!hid('bAud'))ad('#bAud',tx('bAud'),'gold');if(!hid('bTim'))ad('#bTim','⏱️ Start timer')}if(!hid('bRe'))ad('#bRe','🔄 Andere vraag')}}
 else if(cur==='game'&&G){if($('evt').classList.contains('on')){info.push({t:tx('evT')+': '+tx('evX')});ad('#evGo','Verder ▶','pri');if(!hid('evK'))ad('#evK','Uitleg overslaan')}
 if(!$('bRoll').disabled)ad('#bRoll',G.phase==='spin'?'🎡 Rad openen (voor team)':'🎲 Gooi (voor team)','pri');ad('#bCam',overview?'🎥 Inzoomen':'🎥 Overzicht');ad('#bExact',G.exact===false?'🎯 Precies eindigen: UIT (tik = aan)':'🎯 Precies eindigen: AAN (tik = uit)');if(tstKan())ad('#tstOpen','🧪 Vraag testen (telt niet mee)');ad('#bTel','📱 Telefoon-codes op tv');ad('#bMenu','☰ Naar menu');
 if(!busy&&G.phase!=='done')G.teams.forEach((t,j)=>tp.push({n:t.name,p:t.pos,c:t.c,k:[-1,1].map(d=>`#teams button[data-i="${j}"][data-d="${d}"]`)}))}
@@ -1133,7 +1146,7 @@ function hostKick(){const c=conns.h;delete conns.h;lastSent.h='';if(c){try{c.sen
 let lockT=0;const lockOk=e=>e.target&&e.target.closest&&e.target.closest('.bMed,#oSet');
 ['pointerdown','mousedown','click','dblclick','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(PH||!e.isTrusted||!telOn('h')||TST||lockOk(e))return;e.preventDefault();e.stopPropagation();if(ev==='pointerdown'&&performance.now()-lockT>4000){lockT=performance.now();toast('🎅 De bediening zit op de host-telefoon. Noodknop: Ctrl+Shift+H')}},{capture:true,passive:false}));
 document.addEventListener('keydown',e=>{if(PH||!e.isTrusted)return;if(e.ctrlKey&&e.shiftKey&&e.code==='KeyH'){e.preventDefault();e.stopPropagation();if(conns.h)hostKick();return}if(telOn('h')&&!TST&&!(e.target.closest&&e.target.closest('#oSet'))){e.preventDefault();e.stopPropagation()}},true);
-function hostTick(){document.body.classList.toggle('hostOn',telOn('h')&&!TST);if(telOn('h')&&document.activeElement&&!document.activeElement.closest('#oSet')&&document.activeElement!==document.body&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();if(telOn('h'))telSync()}
+function hostTick(){document.body.classList.toggle('hostOn',telOn('h'));if(telOn('h')&&document.activeElement&&!document.activeElement.closest('#oSet')&&document.activeElement!==document.body&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();if(telOn('h'))telSync()}
 function telRes(j,ok){const c=conns[j];if(c&&c.open)try{c.send({t:'res',ok})}catch(e){}}
 function qrSvg(j){const q=qrcode(0,'M');q.addData(`${telBase()}#tel-${room}-${j}`);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
 function charsQR(){if(!telBase())return;Promise.all([hostStart(),lib(LIBS.qr)]).then(()=>{if(cur!=='chars')return;TS.teams.forEach((_,j)=>{const e=$('cq'+j);if(e)e.innerHTML=`📱 Scan met één telefoon${qrSvg(j)}<span class="qs">${telOn(j)?'✅ Verbonden':'Nog niet verbonden'}</span>`})}).catch(()=>{})}
