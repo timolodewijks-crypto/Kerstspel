@@ -222,7 +222,7 @@ body.ingame .fl{z-index:3}
 
 <style>
 #telQ{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0}.tq{border:4px solid;border-radius:18px;padding:10px;text-align:center;background:#fff}.tq>svg{width:100%;max-width:min(220px,42vh);height:auto;display:block;margin:auto}.tq b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px}.tq b .sv{width:34px;height:42px}.tq small{font-weight:600}.mod.wide{width:min(100%,980px)}
-.mod.vid{width:min(100%,1300px);overflow:auto}.mod.vonly #cPart>*:not(#cM):not(#cCat):not(#cWho){display:none!important}#cM video{width:100%;max-height:72vh;border-radius:14px;background:#000;display:block}#cM .spk{font-size:90px;line-height:1}#cM .spk.on{animation:spk 1s ease-in-out infinite}@keyframes spk{50%{transform:scale(1.15)}}#cM .mn{font-size:14px;opacity:.6}#cM .mb{display:none}
+.mod.vid{width:min(100%,1300px);overflow:auto}.mod.vonly #cPart>*:not(#cM):not(#cCat):not(#cWho){display:none!important}#cM video{width:100%;max-height:72vh;border-radius:14px;background:#000;display:block}#cM .spk{font-size:90px;line-height:1}#cM .spk.on{animation:spk 1s ease-in-out infinite}@keyframes spk{50%{transform:scale(1.15)}}#cM .mn{font-size:14px;opacity:.6}body.hostOn #cM .mb{display:none}
 #cO{text-align:left;font-size:20px;margin:6px auto;max-width:520px}#cO:empty,#cPh:empty{display:none}#cPh{background:#fff3c4;border:3px dashed #d4a017;border-radius:14px;padding:10px;margin:8px 0;font-size:22px;font-weight:600}
 body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrPhone{display:block!important;padding:64px 16px 40px;text-align:center}#scrPhone .logo b{font-size:clamp(44px,15vw,80px)}#scrPhone .logo span{font-size:28px}
 #ph{max-width:480px;margin:16px auto 0}#ph .tm{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:700;border-bottom:5px solid;padding-bottom:8px;margin-bottom:18px}#ph .tm .sv{width:48px;height:58px}#ph .big2{width:100%;font-size:34px;min-height:120px;border-radius:24px;margin:10px 0}#ph p{font-size:20px}#ph .mc{display:grid;gap:10px}#ph .mc button{font-size:20px;text-align:left;min-height:64px}#ph .mc b{display:inline-block;width:1.6em}#ph textarea{width:100%;font-size:20px;border-radius:14px;padding:10px;min-height:110px}#ph .tmr{font-size:44px;font-weight:700;color:var(--gold)}#ph .tmr.end{color:#ff6b6b}
@@ -270,7 +270,7 @@ body.phone{overflow:auto}body.phone .scr{display:none!important}body.phone #scrP
 <div class="row"><button class="ok" id="bOk"></button><button class="no" id="bNo">✗ Niet gelukt / klaar</button></div></div>
 </div></div>
 
-<select id="tstSel" hidden aria-hidden="true"></select>
+<div hidden><select id="tstSel"></select><button id="tstOpen"></button><button id="tstGo"></button><button id="tstX"></button></div>
 <div id="bew" role="dialog" aria-modal="true" aria-label="Bewijs"><div id="bwA"></div><div id="bwM"></div><div class="bwb"><button id="bwT">◀ Terug</button><button class="gold big" id="bwP">▶️ Speel af</button><span id="bwN"></span><button class="pri" id="bwV">Verder ▶</button></div></div>
 <div class="ov" id="oMg"><div class="mod" role="dialog" aria-modal="true"><h3 style="text-align:center">🎮 Minigame-tijd!</h3><div id="mgWin"><div id="mgReel"></div></div>
 <div id="mgRes"><p id="mgD"></p><p class="small" id="mgQ"></p><div class="row" id="mgB"></div></div><div class="row" id="mgGo" style="justify-content:center"><button class="gold big" id="bMg">Draai de minigame!</button></div></div></div>
@@ -374,10 +374,16 @@ body.hostOn .hud.tr,body.hostOn #bRoll,body.hostOn #teams button,body.hostOn #bS
 #hF{display:grid;gap:10px;margin-bottom:12px;text-align:left}#hF label{display:grid;gap:4px;font-size:16px}#hF textarea,#hF select,#hF input{width:100%;font-size:18px;padding:10px;border-radius:12px;box-sizing:border-box}
 #hA{display:grid;gap:10px}#hA button{min-height:64px;font-size:21px;border-radius:18px;width:100%}#hA .team{background:#fff;color:#222;border:4px solid}
 #hP{display:grid;grid-template-columns:1fr auto auto auto;gap:6px 8px;align-items:center;margin-top:16px;background:#0003;border-radius:16px;padding:10px;text-align:left}#hP button{min-width:52px;min-height:48px;font-size:22px;padding:0}#hP h4{grid-column:1/-1;margin:0}
+/* clip vooraf: hele scherm, nooit uitgerekt; wazige kopie vult de zijkanten */
+#oWheel .mod.vonly{position:fixed;inset:0;width:auto;max-width:none;max-height:none;border:0;border-radius:0;padding:0;overflow:hidden;background:#04160b;box-shadow:none}#oWheel .mod.vonly.flip::after{border-radius:0}
+.mod.vonly #cM{position:absolute;inset:0;overflow:hidden}.mod.vonly #cM video{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0;background:none;object-fit:contain}
+.mod.vonly #cCat{position:absolute;left:18px;top:16px;z-index:2}.mod.vonly #cWho{position:absolute;left:22px;top:62px;z-index:2;color:#fff;text-shadow:0 1px 4px #000;max-width:26vw}
+.mod.vonly #cM .mb{position:absolute;right:20px;bottom:20px;z-index:2}.mod.vonly #cM .mb button{font-size:22px}
+.vb{position:absolute;inset:-6%;width:112%;height:112%;filter:blur(22px) brightness(.5);pointer-events:none}#cM .vb{display:none}.mod.vonly #cM .vb{display:block}
 /* bewijs bij antwoord */
 #bew{position:fixed;inset:0;z-index:14;display:none;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:18px;background:#04160bf5;color:#fff;text-align:center}#bew.show{display:grid;animation:fade .3s}
-#bwA{font-size:clamp(24px,3.4vw,46px);font-weight:700;color:var(--gold);line-height:1.15}#bwM{min-height:0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}#bwM video,#bwM img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:14px}#bwM .spk{font-size:140px}#bwM audio{display:none}
-#bew .bwb{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}#bwN{font-size:20px}#cM img{display:block;max-width:100%;max-height:46vh;margin:auto;border-radius:14px}.qr .qn{flex:none;width:118px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+#bwA{position:absolute;left:18px;top:18px;z-index:2;max-width:26vw;padding:10px 18px;border-radius:18px;background:#04160bd9;border:3px solid var(--gold);font-size:clamp(20px,2.4vw,36px);font-weight:700;color:var(--gold);line-height:1.15;overflow-wrap:anywhere}#bwA:empty{display:none}#bwM{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}#bwM video,#bwM img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#bwM .spk{font-size:140px}#bwM audio{display:none}
+#bew .bwb{position:absolute;right:18px;bottom:18px;z-index:2;max-width:28vw;display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap}#bwN{background:#04160bd9;border-radius:99px;padding:4px 12px}#bwN:empty{display:none}#bwN{font-size:20px}#cM img{display:block;max-width:100%;max-height:46vh;margin:auto;border-radius:14px}.qr .qn{flex:none;width:118px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
 body.hostOn #bew .bwb button{display:none}
 /* uitslag minigame */
 .inter.uit{overflow:clip}.inter.uit .logo{display:none}.inter.uit .ibox{width:min(100%,1150px)}.inter.uit h2{font-size:clamp(34px,5vw,68px);margin:0}.psub{margin:0;font-size:clamp(18px,2.2vw,28px)}
@@ -859,6 +865,8 @@ function cardParts(raw){const p=String(raw??G.card.raw).split('|');let f='';if(p
 const ty=U==='OPDRACHT'?'opd':U==='VOLGORDE'&&O.length>1?'sleep':O.length?'mc':'open';return{q:p[0].trim(),a:ty==='opd'?'':ty==='sleep'?O.join(' → '):a0,O:ty==='mc'?O.slice(0,4):O,f,ty}}
 const shuf=a=>{const b=[...a];for(let n=0;n<20;n++){for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b.some((v,i)=>v!==a[i]))break}return b};
 const shown=k=>k.ty==='sleep'&&G.card.sh?G.card.sh.map(i=>k.O[i]).filter(Boolean):k.O;
+/* wazige achtergrond achter staande video/foto: klein canvas (64x36), dus nauwelijks rekenwerk */
+function vbg(el){const c=document.createElement('canvas');c.className='vb';c.width=64;c.height=36;el.before(c);const x=c.getContext('2d'),v=el.tagName==='VIDEO',f=()=>{if(!el.isConnected)return;const w=v?el.videoWidth:el.naturalWidth,h=v?el.videoHeight:el.naturalHeight;if(w&&h&&c.offsetWidth){const k=Math.max(64/w,36/h);try{x.drawImage(el,(64-w*k)/2,(36-h*k)/2,w*k,h*k)}catch(e){}if(!v)return}setTimeout(f,v?120:200)};f()}
 /* ---------- media bij vragen: lokale map, alleen op laptop ---------- */
 const MEDX=/\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|aac)$/i,MED={},MURL={},TESTQ='TEST: Zie je de video goed en hoor je het geluid? | A | Ja, perfect; Alleen beeld; Alleen geluid; Niks | test.mp4';const IMGX=/\.(jpe?g|png|webp|gif)$/i,HEIC=/\.hei[cf]$/i,isMed=n=>MEDX.test(n)||IMGX.test(n),mNorm=n=>String(n).toLowerCase().replace(/\.[^.]+$/,'').normalize('NFD').replace(/[^a-z0-9]/g,'');
 /* bestandsnaam koppelt aan de vraag: familie-6.mp4 = clip vooraf, familie-6-antwoord.jpg (of -antwoord-1, -2) = bewijs bij het antwoord */
@@ -891,13 +899,13 @@ function medShow(f){medStop();if(!f)return;const st=n=>n.toLowerCase().replace(/
 if(IMGX.test(mk)){$('cM').innerHTML=`<img src="${mUrl(mk)}" alt="">`;return}
 const u=mUrl(mk),v=/^video|\.(mp4|webm|mov|m4v)$/i.test(x.type||x.name),cm=$('cM');stopMusic(.3);mF=f;
 cm.innerHTML=(v?`<video playsinline preload="auto"></video>`:`<div class="spk">🔊</div><audio preload="auto"></audio>`)+`<div class="row mb" style="justify-content:center"></div>`;if(v)cm.parentElement.parentElement.classList.add('vid','vonly');
-mEl=cm.querySelector(v?'video':'audio');mEl.src=u+'#t=0.1';mEl.onended=medDone;mEl.onerror=()=>{toast(`⚠️ ${f} kan niet afspelen: maak er een gewone mp4 (H.264) of mp3 van.`);medDone()};MP=true;medBtns(0)}
+mEl=cm.querySelector(v?'video':'audio');if(v)vbg(mEl);mEl.src=u+'#t=0.1';mEl.onended=medDone;mEl.onerror=()=>{toast(`⚠️ ${f} kan niet afspelen: maak er een gewone mp4 (H.264) of mp3 van.`);medDone()};MP=true;medBtns(0)}
 /* ---------- bewijs bij het antwoord: laag boven de vraagkaart ---------- */
 let bwL=[],bwI=0;const bwM=()=>$('bwM').querySelector('video,audio'),bwOn=()=>$('bew').classList.contains('show');
 function bewDicht(){const m=bwM();if(m){m.onended=m.onerror=null;try{m.pause()}catch(e){}}$('bwM').innerHTML='';$('bew').classList.remove('show')}
 function bewOpen(){if(!G||!G.card)return;bwL=mCard().b;if(!bwL.length)return;if(mEl)try{mEl.pause()}catch(e){}stopMusic(.3);bwI=0;$('bwA').textContent=$('cA').textContent;$('bew').classList.add('show');bewToon()}
 function bewToon(){const k=bwL[bwI],u=mUrl(k),img=IMGX.test(k),au=/\.(mp3|wav|ogg|m4a|aac)$/i.test(k),o=bwM();if(o){o.onerror=null;try{o.pause()}catch(e){}}
-$('bwM').innerHTML=img?`<img src="${u}" alt="">`:au?`<div class="spk">🔊</div><audio preload="auto" src="${u}"></audio>`:`<video playsinline preload="auto" src="${u}#t=0.1"></video>`;const m=bwM();
+$('bwM').innerHTML=img?`<img src="${u}" alt="">`:au?`<div class="spk">🔊</div><audio preload="auto" src="${u}"></audio>`:`<video playsinline preload="auto" src="${u}#t=0.1"></video>`;const m=bwM(),vi=$('bwM').querySelector('img,video');if(vi)vbg(vi);
 $('bwP').style.display=img?'none':'';$('bwP').textContent='▶️ Speel af';$('bwT').textContent=bwI?'◀ Vorige':'◀ Terug';$('bwV').textContent=bwI<bwL.length-1?'Volgende ▶':'Verder ▶';$('bwN').textContent=bwL.length>1?`${bwI+1} van ${bwL.length}`:'';
 if(m)m.onerror=()=>{toast(`⚠️ ${k} kan niet afspelen: maak er een gewone mp4 (H.264) of mp3 van.`)};telSync()}
 function bewSpeel(){const m=bwM();if(!m)return;m.currentTime=0;m.play().then(()=>{$('bwP').textContent='🔁 Opnieuw';telSync()}).catch(()=>toast('Afspelen lukte niet'))}
@@ -908,8 +916,10 @@ function testStart(c,i,raw,ci,back){if(!G||cur!=='game'||busy||TST||!raw||(G.pha
 TST={c,i,back,prev:{phase:G.phase,card:G.card,turn:G.turn}};if(!telOn(G.turn)){const j=G.teams.findIndex((_,k)=>telOn(k));if(j>-1)G.turn=j}
 show('oSet',false);G.phase='card';G.card={ci,raw};showCard();render()}
 function testStop(){const T=TST;TST=null;stopTimer();medStop();show('oWheel',false);Object.assign(G,T.prev);$('bNo').style.display=$('bRe').style.display='';saveG();render();if(T.back)show('oSet',true)}
-let tstK='';function tstFill(){const L=[];cfg.cats.forEach((c,ci)=>c.items.forEach((x,i)=>L.push(`<option value="${ci},${i}">${esc(mSlug(c)+'-'+(i+1)+': '+cardParts(x).q.slice(0,45))}</option>`)));const k=L.join('');if(k!==tstK){tstK=k;$('tstSel').innerHTML='<option value="">Kies een vraag…</option>'+k}}
-$('tstSel').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;const[ci,i]=v.split(',').map(Number),c=cfg.cats[ci];if(c&&c.items[i])testStart(c,i,c.items[i],ci,false)};
+let tstK='';function tstFill(){const L=[];cfg.cats.forEach((c,ci)=>c.items.forEach((x,i)=>L.push(`<option value="${ci},${i}">${esc(mSlug(c)+'-'+(i+1)+': '+cardParts(x).q.slice(0,45))}</option>`)));const k=L.join('');if(k!==tstK){tstK=k;const o=$('tstSel').value;$('tstSel').innerHTML=k;if(o)$('tstSel').value=o}}
+let tstM=false;const tstKan=()=>!TST&&G&&cur==='game'&&!busy&&(G.phase==='roll'||G.phase==='spin');
+$('tstOpen').onclick=()=>{tstM=true};$('tstX').onclick=()=>{tstM=false};
+$('tstGo').onclick=()=>{tstFill();const[ci,i]=$('tstSel').value.split(',').map(Number),c=cfg.cats[ci];if(c&&c.items[i])testStart(c,i,c.items[i],ci,$('oSet').classList.contains('show'))};
 function showCard(){const ci=Math.min(G.card.ci,cfg.cats.length-1),c=cfg.cats[ci],K=cardParts(),{q,a,O,f,ty}=K;if(G.card.kr!==G.card.raw||(ty==='sleep'&&!G.card.sh)){G.card.kr=G.card.raw;G.card.ans=G.card.dl=null;G.card.kind=ty==='opd'?null:ty;G.card.sh=ty==='sleep'?shuf(O.map((_,i)=>i)):null;saveG()}
 G.card.ci=ci;stopTimer();$('wPart').style.display='none';const cp=$('cPart');cp.style.display='';cp.style.animation='none';const md=cp.parentElement;md.classList.remove('flip');void md.offsetWidth;if(!reduced)md.classList.add('flip');
 $('cCat').textContent=`${c.e} ${c.n}`;$('cCat').style.background=c.c;$('cWho').textContent=`${TST?'🧪 TEST · ':''}Voor: ${G.teams[G.turn].name}${ty==='sleep'?' · Zet in de goede volgorde':''}`;
@@ -1099,7 +1109,8 @@ function hostState(){const acts=[],info=[],tp=[],fields=[],fd=(k,l,t,i)=>{const 
 if(G&&G.teams[G.turn])info.push({c:'ht',t:`Ronde ${G.round} · ${G.teams[G.turn].name}`});
 if(on('inter')){info.push({t:tx('iT')});if(!hid('iGo'))ad('#iGo',tx('iGo')+' ▶','pri')}
 else if(on('oTel'))ad('#bTelX','✓ Klaar met koppelen','pri');
-else if(on('oSet')){info.push({t:'De vragen-editor staat open op de laptop.'});ad('#bClose','Sluiten zonder opslaan')}
+else if(tstM&&tstKan()){tstFill();info.push({t:'🧪 Vraag testen'},{t:'Kies een vraag. Testen telt niet mee voor het spel.'});fd('#tstSel','Vraag','select');ad('#tstGo','▶️ Test deze vraag','pri');ad('#tstX','← Terug naar het spel')}
+else if(on('oSet')){if(tstKan())ad('#tstOpen','🧪 Vraag testen','pri');info.push({t:'De vragen-editor staat open op de laptop.'});ad('#bClose','Sluiten zonder opslaan')}
 else if(on('oKk')){info.push({t:$('kkT').innerText+' '+tx('kkS')});if(!hid('bKk2'))ad('#bKk2','✅ Doe het!','pri');else if(!$('bKk').disabled)ad('#bKk','🎴 Schud en trek!','gold')}
 else if(on('oMg')){if(!hid('mgRes')){info.push({t:$('mgD').innerText.replace(/\s+/g,' ').trim()},{c:'ha',t:tx('mgQ')});$('mgB').querySelectorAll('button:not(:disabled)').forEach(b=>{const j=+b.dataset.j;ad(`#mgB button[data-j="${j}"]`,b.textContent,j<0?'':'team')})}
 else{info.push({t:'🎮 Minigame-tijd!'});if(!$('bMg').disabled)ad('#bMg','🎰 Draai de minigame!','gold')}}
@@ -1108,7 +1119,7 @@ else if(on('oWheel')){if(!hid('wPart')){info.push({t:'Het rad staat klaar.'});if
 else{const k=cardParts();info.push({t:tx('cCat')},{t:k.q});k.O.forEach((o,i)=>info.push({t:'ABCD'[i]+': '+o}));if(k.a)info.push({c:'ha',t:'Antwoord: '+fmtAns(k.a,k.O)});if(tx('cPh'))info.push({c:'ht',t:tx('cPh')});if(tx('cT'))info.push({t:'⏱️ '+tx('cT')});
 if($('bMedGo'))ad('#bMedGo',tx('bMedGo'),'gold');if($('bMedRe'))ad('#bMedRe','🔁 Clip nog een keer');if(!$('cM').closest('.mod').classList.contains('vonly')){ad('#bOk',tx('bOk'),'ok');if(!hid('bNo'))ad('#bNo',tx('bNo'),'no');if(!hid('bAns'))ad('#bAns','👁️ '+tx('bAns')+' op tv');if(!hid('bTim'))ad('#bTim','⏱️ Start timer')}if(!hid('bRe'))ad('#bRe','🔄 Andere vraag')}}
 else if(cur==='game'&&G){if($('evt').classList.contains('on')){info.push({t:tx('evT')+': '+tx('evX')});ad('#evGo','Verder ▶','pri');if(!hid('evK'))ad('#evK','Uitleg overslaan')}
-if(!$('bRoll').disabled)ad('#bRoll',G.phase==='spin'?'🎡 Rad openen (voor team)':'🎲 Gooi (voor team)','pri');if(G.round===1&&!busy&&(G.phase==='roll'||G.phase==='spin')){tstFill();fd('#tstSel','🧪 Vraag testen (telt niet mee)','select')}ad('#bCam',overview?'🎥 Inzoomen':'🎥 Overzicht');ad('#bExact',G.exact===false?'🎯 Precies eindigen: UIT (tik = aan)':'🎯 Precies eindigen: AAN (tik = uit)');ad('#bTel','📱 Telefoon-codes op tv');ad('#bMenu','☰ Naar menu');
+if(!$('bRoll').disabled)ad('#bRoll',G.phase==='spin'?'🎡 Rad openen (voor team)':'🎲 Gooi (voor team)','pri');ad('#bCam',overview?'🎥 Inzoomen':'🎥 Overzicht');ad('#bExact',G.exact===false?'🎯 Precies eindigen: UIT (tik = aan)':'🎯 Precies eindigen: AAN (tik = uit)');if(tstKan())ad('#tstOpen','🧪 Vraag testen (telt niet mee)');ad('#bTel','📱 Telefoon-codes op tv');ad('#bMenu','☰ Naar menu');
 if(!busy&&G.phase!=='done')G.teams.forEach((t,j)=>tp.push({n:t.name,p:t.pos,c:t.c,k:[-1,1].map(d=>`#teams button[data-i="${j}"][data-d="${d}"]`)}))}
 else if(cur==='start'){info.push({t:'Startscherm'});if($('bResume').style.display!=='none')ad('#bResume','▶️ Verder met vorig spel','pri');ad('#bPlay','🎄 Nieuw spel','gold')}
 else if(cur==='teams'){info.push({t:'Wie speelt er mee? Pas namen en instellingen aan en kolk ze de teams in.'});ad('#bKolk','🌀 Kolk ze de teams in!','gold');fd('#tNames','Namen (één per regel)','textarea');fd('#tN','Aantal teams','select');fd('#tLen','Bord','select');fd('#tMg','Minigame','select');ad('#tBack','← Terug')}
@@ -1116,10 +1127,10 @@ else if(cur==='chars'){info.push({t:'Teams tekenen hun figuur op hun eigen telef
 else info.push({t:'Bedien het spel hier.'});
 ad('.mute',muted?'🔇 Geluid aan':'🔊 Geluid uit');return{m:'host',info,acts,tp,fields}}
 function hostKick(){const c=conns.h;delete conns.h;lastSent.h='';if(c){try{c.send({t:'kick'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300)}hostTick();toast('🔓 Host-telefoon ontkoppeld: de laptop werkt weer.')}
-let lockT=0;const lockOk=e=>e.target&&e.target.closest&&e.target.closest('.bMed');
-['pointerdown','mousedown','click','dblclick','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(PH||!e.isTrusted||!telOn('h')||lockOk(e))return;e.preventDefault();e.stopPropagation();if(ev==='pointerdown'&&performance.now()-lockT>4000){lockT=performance.now();toast('🎅 De bediening zit op de host-telefoon. Noodknop: Ctrl+Shift+H')}},{capture:true,passive:false}));
-document.addEventListener('keydown',e=>{if(PH||!e.isTrusted)return;if(e.ctrlKey&&e.shiftKey&&e.code==='KeyH'){e.preventDefault();e.stopPropagation();if(conns.h)hostKick();return}if(telOn('h')){e.preventDefault();e.stopPropagation()}},true);
-function hostTick(){document.body.classList.toggle('hostOn',telOn('h'));if(telOn('h')&&document.activeElement&&document.activeElement!==document.body&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();if(telOn('h'))telSync()}
+let lockT=0;const lockOk=e=>e.target&&e.target.closest&&e.target.closest('.bMed,#oSet');
+['pointerdown','mousedown','click','dblclick','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(PH||!e.isTrusted||!telOn('h')||TST||lockOk(e))return;e.preventDefault();e.stopPropagation();if(ev==='pointerdown'&&performance.now()-lockT>4000){lockT=performance.now();toast('🎅 De bediening zit op de host-telefoon. Noodknop: Ctrl+Shift+H')}},{capture:true,passive:false}));
+document.addEventListener('keydown',e=>{if(PH||!e.isTrusted)return;if(e.ctrlKey&&e.shiftKey&&e.code==='KeyH'){e.preventDefault();e.stopPropagation();if(conns.h)hostKick();return}if(telOn('h')&&!TST&&!(e.target.closest&&e.target.closest('#oSet'))){e.preventDefault();e.stopPropagation()}},true);
+function hostTick(){document.body.classList.toggle('hostOn',telOn('h')&&!TST);if(telOn('h')&&document.activeElement&&!document.activeElement.closest('#oSet')&&document.activeElement!==document.body&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.activeElement.blur();if(telOn('h'))telSync()}
 function telRes(j,ok){const c=conns[j];if(c&&c.open)try{c.send({t:'res',ok})}catch(e){}}
 function qrSvg(j){const q=qrcode(0,'M');q.addData(`${telBase()}#tel-${room}-${j}`);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
 function charsQR(){if(!telBase())return;Promise.all([hostStart(),lib(LIBS.qr)]).then(()=>{if(cur!=='chars')return;TS.teams.forEach((_,j)=>{const e=$('cq'+j);if(e)e.innerHTML=`📱 Scan met één telefoon${qrSvg(j)}<span class="qs">${telOn(j)?'✅ Verbonden':'Nog niet verbonden'}</span>`})}).catch(()=>{})}
@@ -1135,9 +1146,9 @@ telMsg('Elk team scant zijn eigen code met één telefoon (camera-app). Telefoon
 Promise.all([hostStart(),lib(LIBS.qr)]).then(telPanel).catch(()=>{$('telQ').innerHTML='';telMsg('Geen verbinding met de koppeldienst of geen internet. Het spel werkt ook zonder telefoons: gebruik dan de knoppen op de laptop.')})}
 $('bTel').onclick=openTel;$('bTelX').onclick=()=>show('oTel',false);$('bHost').onclick=openHost;$('bHostX').onclick=()=>show('oHost',false);
 $('bTelNew').onclick=()=>{newRoom();conns={};lastSent={};if(peer)try{peer.destroy()}catch(e){}peer=null;openTel()};
-if(!PH)setInterval(hostTick,400);if(!PH)setInterval(()=>{if(Object.keys(conns).length)telSync();if($('oTel').classList.contains('show'))telPanel();if(cur==='chars')TS.teams.forEach((_,j)=>{const e=document.querySelector(`#cq${j} .qs`);if(e)e.textContent=telOn(j)?'✅ Verbonden':'Nog niet verbonden'})},1000);
+if(!PH)setInterval(hostTick,400);if(!PH)setInterval(()=>{for(const j in conns)if(conns[j].open)try{conns[j].send({t:'hb'})}catch(e){}},3000);if(!PH)setInterval(()=>{if(Object.keys(conns).length)telSync();if($('oTel').classList.contains('show'))telPanel();if(cur==='chars')TS.teams.forEach((_,j)=>{const e=document.querySelector(`#cq${j} .qs`);if(e)e.textContent=telOn(j)?'✅ Verbonden':'Nog niet verbonden'})},1000);
 
-function phoneMain(){document.body.classList.add('phone');const code=PH[1],team=PH[2]==='h'?'h':+PH[2],P=$('ph');let kicked=0,nmT=0,dsent=0,conn=null,pp=null,st={m:'con'},resU=0,resOk=0,typed='',key='',auto='',rT=null;
+function phoneMain(){document.body.classList.add('phone');const code=PH[1],team=PH[2]==='h'?'h':+PH[2],P=$('ph');let rx=Date.now(),tk=Date.now(),kicked=0,nmT=0,dsent=0,conn=null,pp=null,st={m:'con'},resU=0,resOk=0,typed='',key='',auto='',rT=null;
 const send=d=>{d.team=team;if(conn&&conn.open)try{conn.send(d)}catch(e){}};
 const snd=()=>ac&&ac.state==='running'?'':'<p class="snd">🔊 Tik één keer op het scherm, dan hoor je wanneer jullie aan de beurt zijn.</p>';
 document.addEventListener('pointerdown',()=>{const was=ac&&ac.state==='running';A();if(!was&&ac)ac.resume().then(()=>{if(P.querySelector('.snd')){key='';draw()}}).catch(()=>{})});
@@ -1171,11 +1182,13 @@ ul.onpointermove=e=>{if(!d)return;for(const o of ul.children){if(o===d)continue;
 ul.onpointerup=ul.onpointercancel=()=>{if(d)d.classList.remove('drag');d=null}}
 function retry(){if(rT||kicked)return;if(st.m!=='con')st={m:'lost'};draw();rT=setTimeout(()=>{rT=null;start()},3000)}
 function link(){if(conn)try{conn.close()}catch(e){}conn=pp.connect(PID(code),{reliable:true});const c=conn;
-c.on('open',()=>send({t:'hi'}));c.on('close',()=>{if(c===conn&&!kicked)retry()});c.on('error',()=>{if(c===conn&&!kicked)retry()});
-c.on('data',d=>{if(d.t==='kick'){kicked=1;conn=null;try{c.close()}catch(e){}st={m:'kicked'};key='';P.dataset.v='';draw();return}if(d.t==='st'){const prev=st.m;st=d.s;st.at=Date.now();if((st.m==='roll'||st.m==='kk')&&prev!==st.m){if(navigator.vibrate)navigator.vibrate([150,80,150]);[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110))}if(st.m!=='open')typed='';draw()}else if(d.t==='res'){resOk=d.ok;resU=Date.now()+3500;if(d.ok)[660,880,1320].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110));else sfx(200,.4,'sawtooth');key='';draw();setTimeout(()=>{key='';draw()},3600)}})}
+c.on('open',()=>{rx=Date.now();send({t:'hi'})});c.on('close',()=>{if(c===conn&&!kicked)retry()});c.on('error',()=>{if(c===conn&&!kicked)retry()});
+c.on('data',d=>{rx=Date.now();if(d.t==='hb')return;if(d.t==='kick'){kicked=1;conn=null;try{c.close()}catch(e){}st={m:'kicked'};key='';P.dataset.v='';draw();return}if(d.t==='st'){const prev=st.m;st=d.s;st.at=Date.now();if((st.m==='roll'||st.m==='kk')&&prev!==st.m){if(navigator.vibrate)navigator.vibrate([150,80,150]);[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110))}if(st.m!=='open')typed='';draw()}else if(d.t==='res'){resOk=d.ok;resU=Date.now()+3500;if(d.ok)[660,880,1320].forEach((f,i)=>setTimeout(()=>sfx(f,.2,'triangle'),i*110));else sfx(200,.4,'sawtooth');key='';draw();setTimeout(()=>{key='';draw()},3600)}})}
 function start(){if(conn&&conn.open)return;lib(LIBS.peer).then(()=>{if(pp&&!pp.destroyed&&pp.open)return link();if(pp)try{pp.destroy()}catch(e){}
 pp=new Peer();pp.on('open',link);pp.on('error',retry);pp.on('disconnected',retry)}).catch(retry)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!(conn&&conn.open))start()});
+/* hartslag: 12 s niets gehoord (laptop herladen, wifi weg) = zelf opnieuw koppelen */
+setInterval(()=>{const n=Date.now();if(n-tk>4000)rx=n;tk=n;if(conn&&conn.open&&n-rx>12000){const c=conn;conn=null;rx=n;try{c.close()}catch(e){}st={m:'lost'};key='';retry()}},1000);
 setInterval(draw,500);draw();start()}
 
 /* ---------- start ---------- */
