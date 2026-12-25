@@ -932,24 +932,10 @@ drawWheel();if(p<1)requestAnimationFrame(f);else{rot=tgt%(2*Math.PI);ww.classLis
 requestAnimationFrame(f)}
 /* vragen die nog niet geweest zijn; een categorie zonder zulke vragen blijft op het rad staan, maar wordt niet meer gedraaid */
 const vrOver=ci=>{const c=cfg.cats[ci],U=(G&&G.usedQ)||[];return c?c.items.filter(x=>!U.includes(x)&&(!zfF(x)||!!MED[zfF(x).toLowerCase()])):[]};
-/* vraagverdeling (25 dec): familievragen met video/foto (V) en meezingers (S) komen allemaal vroeg genoeg aan bod, afgewisseld met gewone vragen (N).
-Nooit twee keer dezelfde soort leuke vraag achter elkaar, nooit drie leuke op rij. het tempo volgt de koploper: hoe dichter bij de top, hoe minder gewone vragen ertussen */
-const LEUKT=[25,.5,0],BEELD=k=>IMGX.test(k)||/\.(mp4|webm|mov|m4v)$/i.test(k);
-function soort(x){if(zfF(x))return'S';const c=cfg.cats.find(c=>/familie/i.test(c.n)),i=c?c.items.indexOf(x):-1;if(i<0)return'N';const f=cardParts(x).f,m=mFind(c,i,f);return[f,m.q,...m.b].some(BEELD)?'V':'N'}
-let nxQ=null,medW=false;
-function radKeuze(){nxQ=null;const A=cfg.cats.map((_,i)=>i),L=[],U=G.usedQ||[];A.forEach(i=>vrOver(i).forEach(x=>L.push({i,x,s:soort(x)})));if(!L.length)return rnd(A);
-if(!medW&&!Object.keys(MED).length){medW=true;toast('📁 De Mediamap is niet geladen: zonder die map komen er geen meezingers en foto\'s',9000)}
-const V=k=>L.filter(o=>o.s===k),h=U.slice(-2).map(soort),l=h[h.length-1]||'N',l2=h.length>1?h[0]:'N',nV=V('V').length,nS=V('S').length,nN=V('N').length,lc=cfg.cats.findIndex(c=>c.items.includes(U[U.length-1]));
-const T=G.lk=G.lk||{},mij=k=>(T[k+G.turn]||0),min=k=>Math.min(...G.teams.map((_,t)=>T[k+t]||0));
-let K=['V','S'].filter(k=>k!==l&&(k==='V'?nV:nS)),k='N';
-/* p = hoeveel leuke er per resterende vraag nodig zijn; toeval beslist, zodat er geen vast ritme in zit */
-const p=(nV+nS)/Math.max(1,Math.min(LEUKT[0]-U.length,LEUKT[1]*(G.N-Math.max(...G.teams.map(t=>t.pos||0)))+LEUKT[2])),kans=l==='N'?.35+p:p>.72?.9:p*.9;
-if(K.length&&(!nN||(l==='N'||l2==='N')&&Math.random()<kans)){if(K.length>1){const w=q=>(q==='V'?nV:nS)-3*(mij(q)-min(q))+Math.random()*5;K.sort((a,b)=>w(b)-w(a))}k=K[0]}
-let P=V(k);if(!P.length)P=L;if(k==='N'){const Q=P.filter(o=>o.i!==lc);if(Q.length)P=Q;const C=[...new Set(P.map(o=>o.i))],c=rnd(C);P=P.filter(o=>o.i===c)}
-nxQ=rnd(P);return nxQ.i}
+function radKeuze(){const A=cfg.cats.map((_,i)=>i),L=A.filter(i=>vrOver(i).length);return rnd(L.length?L:A)}
 function pick(ci){if(medTest){medTest=false;return TESTQ}const c=cfg.cats[ci],L=c?c.items.length:0;if(!L)return'Nog geen vragen in deze categorie. Voeg ze toe bij "Vragen".';
 G.usedQ=G.usedQ||[];const kan=x=>!zfF(x)||!!MED[zfF(x).toLowerCase()];let free=vrOver(ci);if(!free.length)free=(RES[c.n]||[]).filter(x=>!G.usedQ.includes(x));if(!free.length){toast(`Alle vragen van ${c.n} zijn al geweest: ze kunnen nu opnieuw komen.`);G.usedQ=G.usedQ.filter(x=>!c.items.includes(x));free=c.items.filter(kan)}
-const g=free.filter(x=>soort(x)==='N');let q=rnd(g.length?g:free);if(nxQ&&nxQ.i===ci&&free.includes(nxQ.x)){q=nxQ.x;if(nxQ.s!=='N'){const T=G.lk=G.lk||{},k=nxQ.s+G.turn;T[k]=(T[k]||0)+1}}nxQ=null;G.usedQ.push(q);return q}
+const q=rnd(free);G.usedQ.push(q);return q}
 function cardParts(raw){const p=String(raw??G.card.raw).split('|');let f='';if(p.length>1&&MEDX.test(p[p.length-1].trim()))f=p.pop().trim();const a0=(p[1]||'').trim(),U=a0.toUpperCase(),O=(p[2]||'').split(';').map(x=>x.trim()).filter(Boolean).slice(0,6);
 const ty=U==='OPDRACHT'?'opd':U==='VOLGORDE'&&O.length>1?'sleep':O.length?'mc':'open';return{q:p[0].trim(),a:ty==='opd'?(zdKey(f)?ZD[zdKey(f)].a:zf(f)?zfA(zf(f)):''):ty==='sleep'?O.join(' → '):a0,O:ty==='mc'?O.slice(0,4):O,f,ty}}
 const shuf=a=>{const b=[...a];for(let n=0;n<20;n++){for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}if(b.some((v,i)=>v!==a[i]))break}return b};
